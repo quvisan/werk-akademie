@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werk-Akademie Steine-Erden</title>
+<meta name="claude:search" content="Lernspiel für die Ausbildung Verfahrensmechaniker/in in der Steine- und Erdenindustrie. Man wählt auf einer gezeichneten Werkskarte Stationen wie Steinbruch, Ofenlinie, Labor oder Leitstand und beantwortet Prüfungsfragen, Rechenaufgaben und Reihenfolge-Aufgaben. Mit Erfahrungspunkten, Rängen, Fehlerheft und Blitzrunde, sortiert nach Ausbildungsjahr, Fachrichtung und Prüfungsbereich. Quiz, Prüfungsvorbereitung, Lernkarten.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4de,#141618);--ink:light-dark(#1b1c1e,#ecebe7);--mut:light-dark(#55585d,#a9adb2);--card:light-dark(#fbfaf8,#1f2226);--line:light-dark(#cdc8bf,#353a40);--y:#ffc414;--yi:#1b1c1e;--b:light-dark(#1456c4,#80aaff);--bi:light-dark(#fff,#0b1220);--ok:light-dark(#17804a,#4cc583);--bad:light-dark(#c4302b,#ff7d75);
+--sky1:light-dark(#8cc6ea,#0b1524);--sky2:light-dark(#eaf4fa,#25364e);--sun:light-dark(#fff1b8,#e8edf5);--hill:light-dark(#a9bba3,#203038);--hill2:light-dark(#c8d4c2,#18252e);--rock:light-dark(#ddd6c7,#6e695f);--rockd:light-dark(#b3a993,#4a463f);--grass:light-dark(#76a052,#2d4a2a);--steel:light-dark(#9aa2aa,#5f6871);--steeld:light-dark(#5b636b,#394047);--wall:light-dark(#f3f0ea,#8f8a81);--walld:light-dark(#cdc7bc,#6c675f);--roof:light-dark(#474d55,#25292e);--glass:light-dark(#7fb3d6,#ffcf5a);--ground:light-dark(#b2ab9c,#35322d);--road:light-dark(#77726a,#26241f);--fire:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.prim{background:var(--b);color:var(--bi);border:0;border-radius:10px;padding:10px 18px;min-height:44px;font-weight:700}
+.prim:disabled{opacity:.45;cursor:default}
+.sec{background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:8px 16px;min-height:44px;font-weight:600}
+.sec:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--y);color:var(--yi);border-bottom:12px solid transparent;border-image:repeating-linear-gradient(-45deg,#1b1c1e 0 14px,#ffc414 14px 28px) 12;padding-bottom:22px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(38px,6vw,56px);font-weight:700}
+.top p{margin:8px 0 0;max-width:60ch;font-size:17px}
+.id{background:#fffdf5;color:#1b1c1e;border-radius:14px;padding:14px 18px;min-width:min(100%,330px);box-shadow:0 2px 0 #1b1c1e}
+.id .r{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.id h2{font-size:26px}
+.id .xp{font-weight:700}
+.xpb{height:10px;background:#e6e0cf;border-radius:5px;overflow:hidden;margin:8px 0 4px}
+.xpb i{display:block;height:100%;background:#1456c4;transition:width .5s}
+.id small{color:#55585d;font-size:13px}
+.id dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.id dt{font-size:13px;color:#55585d}
+.id dd{margin:0;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+</style>
+<header class="top band">
+ <div class="wrap">
+  <div>
+   <h1>Werk-Akademie Steine&nbsp;&amp;&nbsp;Erden</h1>
+   <p>Das Lernspiel für Verfahrensmechaniker/innen in der Steine- und Erdenindustrie. Wähle eine Station im Werk, fahre deine Schicht und sammle Erfahrungspunkte – von der Zwischenprüfung bis zur Abschlussprüfung.</p>
+  </div>
+  <div class="id" aria-live="polite">
+   <div class="r"><h2 id="rank">Azubi im 1. Jahr</h2><span class="xp" id="xp">0 XP</span></div>
+   <div class="xpb"><i id="xpbar" style="width:0"></i></div>
+   <small id="xpnext">noch 250 XP bis Azubi im 2. Jahr</small>
+   <dl>
+    <div><dt>Beantwortet</dt><dd id="sAns">0</dd></div>
+    <div><dt>Trefferquote</dt><dd id="sQuote">–</dd></div>
+    <div><dt>Fehlerheft</dt><dd id="sErr">0</dd></div>
+   </dl>
+  </div>
+ </div>
+</header>
+
+<style>
+.map{background:var(--sky1);border-bottom:1px solid var(--line)}
+.mapwrap{overflow-x:auto;max-width:1400px;margin:0 auto}
+.mapwrap svg{display:block;width:100%;min-width:760px;height:auto}
+.pin{cursor:pointer}
+.pin circle{fill:var(--y);stroke:#1b1c1e;stroke-width:3}
+.pin .pn{font:700 19px "Barlow Condensed",sans-serif;fill:#1b1c1e;text-anchor:middle;dominant-baseline:central}
+.pin rect{fill:#fffdf5;stroke:#1b1c1e;stroke-width:2}
+.pin .pl{font:700 17px "Barlow Condensed",sans-serif;fill:#1b1c1e;text-anchor:middle;dominant-baseline:central}
+.pin:hover circle,.pin:focus-visible circle{fill:#fff}
+.pin:focus{outline:none}
+.pin:focus-visible rect{stroke:#1456c4;stroke-width:4}
+.maphint{text-align:center;font-size:14px;color:var(--mut);background:var(--bg);margin:0;padding:8px 16px}
+</style>
+<section class="map" aria-label="Werkskarte">
+ <div class="mapwrap">
+ <svg viewBox="0 0 1200 480" role="img" aria-labelledby="mapT" id="map">
+  <title id="mapT">Gezeichnetes Werk mit Steinbruch, Brecher, Werkstatt, Silos, Ofenlinie, Leitstand, Labor und Verwaltung</title>
+  <defs>
+   <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+   <linearGradient id="gMet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--steel)"/><stop offset="1" style="stop-color:var(--steeld)"/></linearGradient>
+   <linearGradient id="gKiln" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--steel)"/><stop offset="1" style="stop-color:var(--steeld)"/></linearGradient>
+  </defs>
+  <rect width="1200" height="480" fill="url(#gSky)"/>
+  <circle cx="1040" cy="78" r="34" fill="var(--sun)"/>
+  <path d="M0 300C150 232 300 262 420 242C560 216 700 252 820 236C960 216 1080 246 1200 230V480H0Z" fill="var(--hill2)"/>
+  <path d="M0 340C200 300 420 326 600 308C800 290 1000 318 1200 302V480H0Z" fill="var(--hill)"/>
+  <!-- Steinbruch -->
+  <path d="M0 196L70 180L180 186L238 226V440H0Z" fill="var(--rockd)"/>
+  <path d="M0 196L70 180L180 186L200 200L176 194L70 188L0 204Z" fill="var(--grass)"/>
+  <path d="M0 206L172 198V250H0Z" fill="var(--rock)"/>
+  <path d="M0 250H178L190 258H0Z" fill="var(--ground)"/>
+  <path d="M30 258H196V304H30Z" fill="var(--rock)"/>
+  <path d="M30 304H204L214 312H30Z" fill="var(--ground)"/>
+  <path d="M70 312H218V358H70Z" fill="var(--rock)"/>
+  <path d="M70 358H226L236 366H70Z" fill="var(--ground)"/>
+  <path d="M110 366H238V412H110Z" fill="var(--rock)"/>
+  <g stroke="var(--rockd)" stroke-width="2" opacity=".7"><path d="M40 212V246M90 208V246M140 206V246M62 262V300M120 262V300M170 262V300M100 316V354M160 316V354M140 370V408M200 370V408"/></g>
+  <!-- Bagger -->
+  <g transform="translate(96 330)"><rect x="0" y="12" width="44" height="16" rx="3" fill="var(--steeld)"/><rect x="6" y="-6" width="30" height="20" rx="3" fill="var(--y)"/><rect x="24" y="-2" width="10" height="9" fill="var(--glass)"/><path d="M34 0L62 -18L74 2" stroke="var(--y)" stroke-width="6" fill="none" stroke-linejoin="round"/><path d="M68 0h14l-4 12h-12z" fill="var(--steeld)"/></g>
+  <!-- Muldenkipper -->
+  <g transform="translate(140 382)"><path d="M0 8L50 2L58 22H2Z" fill="var(--y)"/><rect x="58" y="4" width="22" height="20" rx="3" fill="var(--y)"/><rect x="64" y="8" width="10" height="7" fill="var(--glass)"/><circle cx="14" cy="27" r="8" fill="#26292c"/><circle cx="66" cy="27" r="8" fill="#26292c"/></g>
+  <!-- Brecher + Förderband -->
+  <path d="M232 280H300L290 300H242Z" fill="var(--steeld)"/>
+  <rect x="240" y="300" width="62" height="140" fill="var(--wall)"/><rect x="240" y="300" width="14" height="140" fill="var(--walld)"/>
+  <rect x="262" y="320" width="28" height="14" fill="var(--glass)"/><rect x="262" y="350" width="28" height="14" fill="var(--glass)"/>
+  <path d="M296 320L430 236L436 244L302 330Z" fill="var(--steeld)"/>
+  <g stroke="var(--steeld)" stroke-width="4"><path d="M336 304V440M380 276V440M420 252V350"/></g>
+  <!-- Werkstatt -->
+  <path d="M310 352L366 320L424 352Z" fill="var(--roof)"/>
+  <rect x="314" y="352" width="106" height="88" fill="var(--wall)"/>
+  <rect x="330" y="386" width="40" height="54" fill="var(--walld)"/><g stroke="var(--steel)" stroke-width="2"><path d="M330 396H370M330 408H370M330 420H370M330 432H370"/></g>
+  <rect x="384" y="370" width="26" height="16" fill="var(--glass)"/>
+  <!-- Silos -->
+  <g><rect x="430" y="236" width="26" height="204" fill="url(#gMet)"/><ellipse cx="443" cy="236" rx="13" ry="5" fill="var(--steel)"/>
+  <rect x="460" y="226" width="26" height="214" fill="url(#gMet)"/><ellipse cx="473" cy="226" rx="13" ry="5" fill="var(--steel)"/>
+  <rect x="490" y="236" width="26" height="204" fill="url(#gMet)"/><ellipse cx="503" cy="236" rx="13" ry="5" fill="var(--steel)"/>
+  <path d="M428 222H518" stroke="var(--steeld)" stroke-width="4"/></g>
+  <!-- Wärmetauscherturm + Kamin -->
+  <rect x="612" y="70" width="14" height="300" fill="var(--wall)"/><rect x="612" y="70" width="14" height="10" fill="#d23b2e"/><rect x="612" y="96" width="14" height="10" fill="#d23b2e"/>
+  <rect x="530" y="140" width="72" height="300" fill="none" stroke="var(--steeld)" stroke-width="5"/>
+  <g stroke="var(--steeld)" stroke-width="3"><path d="M530 200H602M530 260H602M530 320H602M530 380H602M530 140L602 200M602 200L530 260M530 260L602 320M602 320L530 380"/></g>
+  <g fill="var(--steel)" stroke="var(--steeld)" stroke-width="2">
+   <path d="M546 150h34v22l-17 20l-17-20z"/><path d="M548 212h34v22l-17 20l-17-20z"/><path d="M546 272h34v22l-17 20l-17-20z"/><path d="M548 332h34v22l-17 20l-17-20z"/></g>
+  <!-- Drehrohrofen -->
+  <g transform="rotate(5 596 360)">
+   <rect x="596" y="346" width="270" height="30" rx="15" fill="url(#gKiln)"/>
+   <rect x="642" y="340" width="12" height="42" rx="3" fill="var(--steeld)"/><rect x="734" y="340" width="12" height="42" rx="3" fill="var(--steeld)"/><rect x="822" y="340" width="12" height="42" rx="3" fill="var(--steeld)"/>
+   <ellipse cx="866" cy="361" rx="6" ry="13" fill="var(--fire)"/>
+  </g>
+  <g fill="var(--walld)"><path d="M640 392h22l6 48h-34z"/><path d="M730 400h22l6 40h-34z"/><path d="M818 408h22l6 32h-34z"/></g>
+  <rect x="862" y="376" width="48" height="64" fill="var(--steeld)"/><rect x="870" y="388" width="32" height="10" fill="var(--fire)" opacity=".85"/>
+  <!-- Leitstand -->
+  <rect x="916" y="392" width="70" height="48" fill="var(--wall)"/><rect x="912" y="384" width="78" height="10" fill="var(--roof)"/>
+  <rect x="922" y="402" width="58" height="16" fill="var(--glass)"/>
+  <!-- Labor -->
+  <rect x="994" y="356" width="76" height="84" fill="var(--wall)"/><rect x="990" y="348" width="84" height="10" fill="var(--roof)"/>
+  <rect x="1004" y="372" width="18" height="18" fill="var(--glass)"/><rect x="1042" y="372" width="18" height="18" fill="var(--glass)"/><rect x="1022" y="408" width="20" height="32" fill="var(--walld)"/>
+  <!-- Verwaltung -->
+  <rect x="1078" y="196" width="114" height="244" fill="var(--wall)"/><rect x="1078" y="196" width="18" height="244" fill="var(--walld)"/><rect x="1074" y="188" width="122" height="10" fill="var(--roof)"/>
+  <g fill="var(--glass)"><rect x="1104" y="214" width="20" height="22"/><rect x="1134" y="214" width="20" height="22"/><rect x="1164" y="214" width="20" height="22"/><rect x="1104" y="262" width="20" height="22"/><rect x="1134" y="262" width="20" height="22"/><rect x="1164" y="262" width="20" height="22"/><rect x="1104" y="310" width="20" height="22"/><rect x="1134" y="310" width="20" height="22"/><rect x="1164" y="310" width="20" height="22"/><rect x="1104" y="358" width="20" height="22"/><rect x="1164" y="358" width="20" height="22"/></g>
+  <rect x="1132" y="396" width="26" height="44" fill="var(--walld)"/>
+  <!-- Boden + Straße -->
+  <rect y="440" width="1200" height="40" fill="var(--ground)"/>
+  <rect y="450" width="1200" height="20" fill="var(--road)"/>
+  <path d="M0 460H1200" stroke="var(--sun)" stroke-width="2" stroke-dasharray="18 16" opacity=".7"/>
+  <!-- Fahrzeugwaage + Lkw -->
+  <rect x="410" y="444" width="136" height="6" fill="var(--steeld)"/>
+  <g transform="translate(420 398)"><path d="M0 6H82V40H0Z" fill="var(--steel)"/><path d="M0 6L82 0V8H0Z" fill="var(--steeld)"/><rect x="86" y="10" width="30" height="32" rx="4" fill="var(--y)"/><rect x="96" y="16" width="16" height="11" fill="var(--glass)"/><circle cx="20" cy="46" r="8" fill="#26292c"/><circle cx="60" cy="46" r="8" fill="#26292c"/><circle cx="100" cy="46" r="8" fill="#26292c"/></g>
+  <!-- Sicherheitstafel -->
+  <rect x="876" y="412" width="4" height="34" fill="var(--steeld)"/><rect x="864" y="398" width="28" height="22" rx="2" fill="#1d8a4a"/><path d="M878 402v14M871 409h14" stroke="#fff" stroke-width="4"/>
+  <g id="pins"></g>
+ </svg>
+ </div>
+ <p class="maphint">Tippe auf eine Station im Werk oder wähle sie unten aus.</p>
+</section>
+
+<style>
+.ctrl{background:var(--bg)}
+.ctrl .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h2{font-size:24px;margin-bottom:10px}
+.box p{margin:0 0 10px;color:var(--mut);font-size:15px}
+label.f{display:block;font-weight:600;font-size:15px;margin:8px 0 4px}
+select{width:100%;min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.chip span{font-size:13px;color:var(--mut);font-weight:500}
+.chip:hover{background:var(--y);color:var(--yi);border-color:var(--yi)}
+.chip:hover span{color:var(--yi)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row small{color:var(--mut)}
+</style>
+<section class="ctrl band" aria-label="Einstellungen und Spielmodi">
+ <div class="wrap">
+  <div class="box">
+   <h2>Dein Ausbildungsstand</h2>
+   <p>Fragen späterer Jahre und anderer Fachrichtungen werden ausgeblendet.</p>
+   <label class="f" for="selYr">Ausbildungsjahr</label>
+   <select id="selYr"><option value="1">1. Ausbildungsjahr</option><option value="2">bis 2. Jahr – Stoff der Zwischenprüfung</option><option value="3">bis 3. Jahr – Stoff der Abschlussprüfung</option></select>
+   <label class="f" for="selFr">Fachrichtung (ab 3. Jahr)</label>
+   <select id="selFr"><option value="all">Alle Fachrichtungen</option><option value="bs">Baustoffe (Zement, Kalk, Gips)</option><option value="tb">Transportbeton</option><option value="gf">Gipsplatten oder Faserzement</option><option value="kp">Kalksandsteine oder Porenbeton</option><option value="vb">Vorgefertigte Betonerzeugnisse</option><option value="as">Asphalttechnik</option></select>
+  </div>
+  <div class="box">
+   <h2>Training nach Prüfungsbereich</h2>
+   <p>Zehn gemischte Aufgaben aus allen Stationen – genau der Bereich, der in der Prüfung drankommt.</p>
+   <div class="chips" id="pbRow">
+    <button class="chip" data-pb="zp">Zwischenprüfung <span></span></button>
+    <button class="chip" data-pb="T">Technologie <span></span></button>
+    <button class="chip" data-pb="A">Arbeitsplanung <span></span></button>
+    <button class="chip" data-pb="M">Technische Mathematik <span></span></button>
+    <button class="chip" data-pb="W">WiSo <span></span></button>
+   </div>
+  </div>
+  <div class="box">
+   <h2>Sonderschichten</h2>
+   <p>Blitzschicht: 90 Sekunden, so viele richtige Antworten wie möglich. Fehlerheft: Aufgaben, die du falsch hattest, bis sie sitzen.</p>
+   <div class="row"><button class="prim" id="btnBlitz">Blitzschicht starten</button><small id="blitzBest">Noch kein Rekord</small></div>
+   <div class="row" style="margin-top:10px"><button class="sec" id="btnErr" disabled>Fehlerheft üben (<span id="errN">0</span>)</button></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.stations{background:var(--bg);padding-top:0}
+.stations h2{font-size:clamp(28px,4vw,40px);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.sth{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--y);color:var(--yi);border:3px solid var(--yi);display:grid;place-items:center;font:700 19px "Barlow Condensed",sans-serif}
+.st h3{font-size:23px}
+.st p{margin:4px 0 0;font-size:14px;color:var(--mut);line-height:1.35}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--b)}
+.stf{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin-top:-4px}
+.stars svg{width:20px;height:20px;vertical-align:middle}
+.stars .on{fill:var(--y);stroke:var(--yi)}
+.stars .off{fill:none;stroke:var(--mut)}
+.st .go{margin-top:auto}
+</style>
+<section class="stations band" aria-labelledby="stH">
+ <div class="wrap">
+  <h2 id="stH">Stationen im Werk</h2>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<style>
+.info{background:var(--card);border-top:1px solid var(--line)}
+.info h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
+.cols h3{font-size:22px;margin-bottom:6px}
+.cols p,.cols li{font-size:15.5px}
+.cols ul{margin:0;padding-left:18px}
+.pbars{display:grid;gap:6px;margin-top:8px}
+.pbars div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.pbars b{display:block;height:16px;background:var(--y);border-radius:3px}
+.note{font-size:13.5px;color:var(--mut);margin-top:22px}
+</style>
+<section class="info band" aria-labelledby="infoH">
+ <div class="wrap">
+  <h2 id="infoH">Was in den Prüfungen drankommt</h2>
+  <div class="cols">
+   <div>
+    <h3>Zwischenprüfung</h3>
+    <p>Vor dem Ende des 2. Ausbildungsjahres. Schriftlich höchstens 180 Minuten mit praxisbezogenen Aufgaben zu Arbeitssicherheit und Umweltschutz, technischen Unterlagen, berufsbezogenen Berechnungen, Rohstoffen, Gewinnung und Aufbereitung, Maschinen sowie Elektro-, Mess-, Steuerungs- und Regelungstechnik.</p>
+   </div>
+   <div>
+    <h3>Abschlussprüfung schriftlich</h3>
+    <div class="pbars" aria-label="Prüfungszeiten in Minuten">
+     <div><span>Technologie</span><span><b style="width:100%"></b>120 min</span></div>
+     <div><span>Arbeitsplanung</span><span><b style="width:75%"></b>90 min</span></div>
+     <div><span>Techn. Mathematik</span><span><b style="width:75%"></b>90 min</span></div>
+     <div><span>WiSo</span><span><b style="width:50%"></b>60 min</span></div>
+    </div>
+    <p>Technologie zählt doppelt und muss für sich mindestens ausreichend sein.</p>
+   </div>
+   <div>
+    <h3>Praktische Prüfung</h3>
+    <p>Prüfungsstück (40 %) und vier Arbeitsproben (60 %) aus deiner Fachrichtung. Das kann ein Spiel nicht ersetzen – die Reihenfolge-Aufgaben trainieren aber genau die Arbeitsabläufe, die du dort erklären und ausführen musst.</p>
+   </div>
+  </div>
+  <p class="note">Grundlage: Ausbildungsverordnung von 2004 mit Ausbildungsrahmenplan und der dazu abgestimmte KMK-Rahmenlehrplan (Lerngebiete Verfahrenstechnik, Fertigungs- und Prüftechnik, Werkstofftechnik, Maschinen- und Gerätetechnik, Informations-, Steuerungs- und Regelungstechnik, Technische Kommunikation) sowie Wirtschafts- und Sozialkunde. Zahlenwerte aus Normen sind gerundete Lernwerte; maßgeblich sind die aktuellen Normen und dein Unterricht. Dein Fortschritt wird nur in diesem Browser gespeichert.</p>
+ </div>
+</section>
+
+<style>
+#play{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
+#play.on{display:block}
+.ph{background:var(--y);color:var(--yi);border-bottom:8px solid transparent;border-image:repeating-linear-gradient(-45deg,#1b1c1e 0 12px,#ffc414 12px 24px) 8}
+.ph .in{max-width:800px;margin:0 auto;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.ph h2{font-size:24px}
+.ph button{background:#1b1c1e;color:#ffc414;border:0;border-radius:10px;min-height:44px;padding:6px 14px;font-weight:700}
+.pin2{max-width:800px;margin:0 auto;padding:16px 16px 48px}
+.hud{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-weight:600;font-size:15px}
+.hud .lv svg{width:28px;height:22px;margin-right:2px;vertical-align:middle}
+.hud .lv .on{fill:var(--y);stroke:var(--yi)}
+.hud .lv .off{fill:none;stroke:var(--mut)}
+.hud .sk{color:var(--b)}
+.hud .px{margin-left:auto}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--b);transition:width .3s}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-top:16px;color:var(--mut)}
+#pQ{font:600 clamp(20px,3.4vw,26px)/1.3 Barlow,sans-serif;margin:10px 0 18px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;padding:10px 14px;min-height:54px;border:2px solid var(--line);background:var(--card);border-radius:12px;margin-bottom:10px;align-items:center;font-size:17px}
+.opt b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-size:18px}
+.opt:not(:disabled):hover{border-color:var(--b)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+.numrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.numrow input{flex:1 1 180px;min-height:52px;font-size:20px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:6px 14px}
+.numrow .unit{font-weight:700;font-size:18px}
+.hint{font-size:14px;color:var(--mut);margin:0 0 10px}
+.olist{margin:0 0 12px;padding-left:28px;min-height:20px}
+.olist li{margin-bottom:8px}
+.oit{width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:46px;font-size:16px}
+.olist .oit{border-color:var(--b)}
+.olist li.ok .oit{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.olist li.bad .oit{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--card))}
+.opool{display:grid;gap:8px;margin-bottom:12px}
+.fb{border-left:6px solid var(--ok);background:var(--card);border-radius:10px;padding:12px 16px;margin-top:16px}
+.fb.no{border-left-color:var(--bad)}
+.fb p{margin:4px 0}
+.fb strong{font-size:18px}
+.fb ol{margin:6px 0;padding-left:22px}
+.nx{display:flex;justify-content:flex-end;margin-top:14px}
+.end{text-align:center;padding-top:20px}
+.end h2{font-size:clamp(32px,5vw,46px)}
+.end .big svg{width:64px;height:64px;margin:12px 4px}
+.end .big .on{fill:var(--y);stroke:var(--yi);stroke-width:1.5}
+.end .big .off{fill:none;stroke:var(--mut);stroke-width:1.5}
+.end dl{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:10px 0 18px}
+.end dt{font-size:14px;color:var(--mut)}
+.end dd{margin:0;font:700 34px/1.1 "Barlow Condensed",sans-serif}
+.up{background:var(--y);color:var(--yi);border-radius:12px;padding:12px 16px;font-weight:700;margin:0 auto 18px;max-width:460px}
+.end .row{justify-content:center}
+</style>
+<div id="play" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+ <div class="ph"><div class="in"><h2 id="pTitle">Schicht</h2><button id="pQuit">Schicht beenden</button></div></div>
+ <div class="pin2">
+  <div id="pRun">
+   <div class="hud"><span id="pCount"></span><span class="lv" id="pLives"></span><span class="sk" id="pStreak"></span><span class="px" id="pXp"></span></div>
+   <div class="prog"><i id="pProg"></i></div>
+   <span class="tag" id="pTag"></span>
+   <p id="pQ"></p>
+   <div id="pA"></div>
+   <div id="pFb" class="fb" hidden></div>
+   <div class="nx"><button class="prim" id="pNext" hidden>Weiter</button></div>
+  </div>
+  <div id="pEnd" class="end" hidden></div>
+ </div>
+</div>
+<script>{
+// Fragen: [Ausbildungsjahr, Prüfungsbereich (T/A/M/W), Frage, [richtig, falsch, falsch, falsch], Erklärung, Fachrichtung]
+const Q={};
+Q.quarry=[
+[1,"T","Welches Mineral ist der Hauptbestandteil von Kalkstein?",["Calcit (CaCO₃)","Quarz (SiO₂)","Gips (CaSO₄·2H₂O)","Feldspat"],"Kalkstein besteht überwiegend aus Calcit, also Calciumcarbonat CaCO₃."],
+[1,"T","Zu welcher Gesteinsgruppe gehört Kalkstein?",["Sedimentgestein","Tiefengestein (Plutonit)","Ergussgestein (Vulkanit)","Metamorphes Gestein"],"Kalkstein entsteht durch Ablagerung (Sedimentation) von Kalkschalen und Kalkschlamm, meist im Meer."],
+[1,"T","Granit ist ein …",["Tiefengestein – langsam in der Erdkruste erstarrtes Magma","Ergussgestein – schnell an der Oberfläche erstarrt","Sedimentgestein aus verfestigtem Sand","metamorphes Gestein aus Kalkstein"],"Langsames Abkühlen in der Tiefe lässt große, gut sichtbare Kristalle aus Quarz, Feldspat und Glimmer entstehen."],
+[1,"T","Basalt ist ein typisches …",["Ergussgestein (Vulkanit)","Tiefengestein","Sedimentgestein","Lockergestein"],"Basalt entsteht aus Lava, die an der Erdoberfläche schnell erstarrt – daher ist er feinkörnig. Er ist ein gefragter Hartgesteinsplitt."],
+[1,"T","Aus welchem Ausgangsgestein entsteht Marmor durch Metamorphose?",["Kalkstein","Granit","Sandstein","Basalt"],"Unter hohem Druck und hoher Temperatur kristallisiert Kalkstein zu Marmor um."],
+[1,"T","Wie heißt der Vorgang, bei dem Gestein durch Wasser, Frost und Wind zerkleinert wird?",["Verwitterung","Metamorphose","Diagenese","Kristallisation"],"Verwitterung zerlegt Gestein; der Schutt wird abgetragen, abgelagert und kann durch Diagenese wieder zu Sedimentgestein verfestigt werden."],
+[1,"T","Welche Mohs-Härte hat Quarz?",["7","3","2","10"],"Mohs-Skala: Talk 1, Gips 2, Calcit 3 … Quarz 7 … Diamant 10. Quarzreiches Gestein verschleißt Brecher stark."],
+[1,"T","Welches Mineral lässt sich mit dem Fingernagel ritzen?",["Gips","Quarz","Calcit","Feldspat"],"Der Fingernagel hat etwa Härte 2,5 – Gips (Härte 2) ist ritzbar, Calcit (Härte 3) nicht mehr."],
+[1,"T","Mergel ist ein natürliches Gemisch aus …",["Kalk und Ton","Quarz und Feldspat","Gips und Anhydrit","Sand und Kies"],"Mergel enthält Kalk und Ton – deshalb ist er ein idealer Rohstoff für Zementklinker."],
+[1,"T","Was versteht man unter Abraum?",["Die Deckschicht über der Lagerstätte, die vor dem Abbau entfernt wird","Das fertige Endprodukt auf der Halde","Das Unterkorn beim Sieben","Den Staub aus dem Filter"],"Abraum (Mutterboden, Lehm, unbrauchbares Gestein) wird abgetragen und oft später für die Rekultivierung genutzt."],
+[1,"T","Wozu dienen Etagen (Strossen) im Steinbruch?",["Für einen sicheren, stufenweisen Abbau mit begrenzter Wandhöhe","Zum Lagern von Sprengstoff","Zum Waschen des Gesteins","Zur Abwasserreinigung"],"Durch Etagen bleiben die Wände standsicher, und Bohr- und Ladegeräte arbeiten auf ebenen Bermen."],
+[2,"T","Wer darf eine Gewinnungssprengung durchführen?",["Nur eine verantwortliche Person mit Befähigungsschein (Sprengberechtigte)","Alle Mitarbeitenden nach einer Unterweisung","Der Radladerfahrer","Auszubildende unter Aufsicht des Meisters"],"Sprengarbeiten sind nach Sprengstoffrecht nur mit gültigem Befähigungsschein erlaubt; der Sprengbereich wird abgesperrt und gesichert."],
+[1,"T","Womit wird Kies im Nassabbau unter dem Grundwasserspiegel gewonnen?",["Mit Schwimm- oder Saugbagger bzw. Eimerkettenbagger","Mit dem Backenbrecher","Durch Gewinnungssprengung","Mit dem Becherwerk"],"Unter Wasser wird mit Schwimmgreifern, Saugbaggern oder Eimerketten gefördert, über Wasser mit Radlader oder Hydraulikbagger."],
+[1,"T","Was ist der Unterschied zwischen Klassieren und Sortieren?",["Klassieren trennt nach Korngröße, Sortieren nach Stoffeigenschaften","Klassieren trennt nach Dichte, Sortieren nach Farbe","Beides bedeutet Zerkleinern","Klassieren ist nass, Sortieren trocken"],"Siebe und Sichter klassieren nach Korngröße; Dichte-, Magnet- oder Flotationsverfahren sortieren nach der Stoffart."],
+[1,"T","Welcher Brecher zerkleinert vor allem durch Druck zwischen einer festen und einer schwingenden Platte?",["Backenbrecher","Prallbrecher","Hammerbrecher","Walzenschüsselmühle"],"Die bewegliche Brechbacke drückt das Gestein gegen die feste Backe – typisch für das Vorbrechen von Hartgestein."],
+[2,"T","Welcher Brecher eignet sich besonders für mittelhartes Gestein wie Kalkstein und liefert gut kubisches Korn?",["Prallbrecher","Backenbrecher","Walzenbrecher","Kugelmühle"],"Im Prallbrecher schleudern Schlagleisten das Gestein gegen Prallplatten; es bricht entlang natürlicher Schwächezonen und wird kubisch."],
+[2,"T","Für welches Aufgabegut ist ein Walzenbrecher besonders geeignet?",["Weiches bis klebriges Material wie Ton oder Mergel","Sehr hartes, quarzreiches Gestein","Zementklinker zur Feinmahlung","Flüssige Schlämme"],"Walzenbrecher zerkleinern durch Druck und Scherung und verkleben bei Ton weniger als Prall- oder Hammerbrecher."],
+[2,"T","Welcher Brecher wird typischerweise als Nachbrecher für Hartgestein eingesetzt?",["Kegelbrecher","Hammerbrecher","Walzenschüsselmühle","Stangensizer"],"Kegelbrecher zerkleinern durch Druck im Ringspalt, sind relativ verschleißarm und erzeugen genaue Endkörnungen."],
+[2,"T","Wie berechnet man den Zerkleinerungsgrad?",["Aufgabekorngröße geteilt durch Produktkorngröße","Produktkorngröße geteilt durch Aufgabekorngröße","Durchsatz mal Laufzeit","Masse geteilt durch Volumen"],"Beispiel: 800 mm Aufgabegut und 100 mm Produkt ergeben einen Zerkleinerungsgrad von 8."],
+[2,"T","Was sind Mahlkörper in einer Kugelmühle?",["Stahlkugeln oder Zylpebs, die das Mahlgut durch Schlag und Reibung zerkleinern","Siebkörbe zum Austragen des Feinguts","Gummiplatten zum Schutz der Trommel","Kühlwasserdüsen"],"Die rotierende Trommel hebt die Kugeln an; sie fallen herab und zerkleinern das Gut. In der ersten Kammer sind die Kugeln größer."],
+[2,"T","Welche Aufgabe hat ein Sichter im Mahlkreislauf?",["Er trennt fertiges Feingut ab und führt Grobgut (Grieße) zur Mühle zurück","Er misst die Temperatur der Mühle","Er kühlt den Klinker","Er dosiert Gips zu"],"Im Sichter wird das Mahlgut im Luftstrom getrennt; nur Feingut geht weiter, Grieße werden nachgemahlen."],
+[2,"T","Welche Mühle mahlt, trocknet und sichtet in einem Gerät und wird oft für Rohmehl oder Kohle eingesetzt?",["Walzenschüsselmühle (Vertikalmühle)","Hammermühle","Backenbrecher","Schneckenförderer"],"In der Vertikalmühle rollen Walzen auf einer drehenden Mahlschüssel; heiße Gase trocknen das Gut, ein Sichter trennt das Feingut ab."],
+[1,"T","Was bezeichnet man beim Sieben als Überkorn?",["Körner, die größer als die Maschenweite sind und auf dem Sieb liegen bleiben","Körner, die durch das Sieb fallen","Staub im Abgas","Die Siebfläche"],"Überkorn ist der Siebrückstand, Unterkorn der Siebdurchgang."],
+[1,"T","Was bedeutet die Lieferkörnung 2/8?",["Kleinstkorn 2 mm, Größtkorn 8 mm","2 % Feuchte, 8 % Feinanteil","2 Tonnen pro 8 m³","Siebmaschine mit 2 Decks und 8 Belägen"],"Bei Gesteinskörnungen gibt d/D die untere und obere Siebgröße an, z. B. Sand 0/2, Kies 2/8 und 8/16."],
+[2,"T","Welches Sieb eignet sich besonders für feuchtes, zum Verkleben neigendes Siebgut?",["Spannwellensieb mit elastischen Siebmatten","Starrer Stangenrost","Trommelsieb ohne Antrieb","Grobsieb mit großer Maschenweite"],"Die Siebmatten werden abwechselnd gespannt und gestaucht; das Gut wird hochgeschleudert und die Maschen setzen sich nicht zu."],
+[2,"T","Wozu dient eine Schwertwäsche oder Läutertrommel im Kieswerk?",["Sie löst Lehm und Ton (abschlämmbare Bestandteile) vom Kies","Sie bricht den Kies","Sie trocknet den Sand","Sie enthärtet das Wasser"],"Schwerter oder Einbauten reiben die Körner aneinander, sodass anhaftende Feinteile abgelöst und weggespült werden."],
+[2,"T","Womit wird beim Nassklassieren Feinsand mithilfe der Fliehkraft von Wasser und Schlamm getrennt?",["Mit einem Hydrozyklon","Mit einem Backenbrecher","Mit einem Gewebefilter","Mit einer Bandwaage"],"Im Hydrozyklon kreist die Trübe; grobe, schwere Körner gehen nach außen und unten (Unterlauf), Feines und Wasser nach oben (Oberlauf)."],
+[2,"T","Wie wird Schlamm aus dem Waschwasser eines Kieswerks häufig entwässert, damit das Wasser im Kreislauf bleibt?",["Mit Eindicker und Kammerfilterpresse","Mit dem Drehrohrofen","Mit der Kugelmühle","Mit dem Becherwerk"],"Flockungsmittel lassen Feinteile im Eindicker absinken; die Filterpresse presst einen stichfesten Filterkuchen, klares Wasser geht zurück in den Kreislauf."],
+[1,"T","Welche Fördermittel sind Stetigförderer?",["Gurtbandförderer, Becherwerk, Schneckenförderer","Radlader, Muldenkipper, Kran","Gabelstapler und Lkw","Nur Rohrpostanlagen"],"Stetigförderer fördern ununterbrochen; Unstetigförderer wie Radlader arbeiten in Spielen (laden – fahren – entladen)."],
+[1,"T","Mit welchem Fördermittel wird Schüttgut vor allem senkrecht nach oben gefördert?",["Becherwerk","Gurtförderer","Schwingrinne","Radlader"],"Becher an Gurt oder Kette schöpfen das Gut unten auf und entleeren es oben – z. B. Rohmehl in den Wärmetauscher."],
+[2,"T","Welche Förderart transportiert Zement oder Flugasche staubfrei durch Rohrleitungen?",["Pneumatische Förderung","Schwingrinne","Gurtbandförderer","Radlader"],"Druckluft lockert das feine Gut auf und trägt es durch geschlossene Rohre, z. B. vom Silo-Lkw ins Silo."],
+[2,"T","Warum ist die Neigung von Gurtförderern mit Glattgurt begrenzt (etwa bis 18°)?",["Sonst rutscht oder rollt das Fördergut zurück","Weil der Motor sonst überhitzt","Weil das Band sonst reißt","Weil Tragrollen nur waagrecht laufen"],"Für steilere Förderung gibt es Profil- oder Wellkantengurte."],
+[2,"T","Wozu dient ein Mischbett im Zementwerk?",["Zum Vergleichmäßigen (Vorhomogenisieren) des gebrochenen Rohmaterials","Zum Kühlen des Klinkers","Zum Mischen von Beton","Als Wasserspeicher"],"Das Material wird in vielen dünnen Lagen aufgeschüttet (z. B. Chevron-Verfahren) und quer zur Schichtung abgebaut – Schwankungen gleichen sich aus."],
+[2,"T","Was kann beim Austragen aus einem Silo zu Störungen führen?",["Brückenbildung oder Schachtbildung (Kernfluss) des Schüttguts","Zu niedrige Außentemperatur der Lkw","Eine zu große Siloinnenfläche","Ein zu kleiner Lkw"],"Feuchtes oder feines Gut bildet Brücken über dem Auslauf. Belüftung, Rüttler oder Luftkanonen lockern es auf – das Silo niemals dafür betreten!"],
+[2,"T","Welches Dosiergerät dosiert gravimetrisch, also nach Masse?",["Dosierbandwaage","Zellenradschleuse ohne Waage","Messbecher","Schieber"],"Die Bandwaage misst Bandbelastung und Geschwindigkeit und regelt so die Fördermenge in t/h."],
+[1,"T","Was ist die Schüttdichte?",["Masse je Volumen eines lose geschütteten Haufwerks einschließlich der Hohlräume","Dichte eines einzelnen Korns ohne Poren","Dichte des Wassers","Gewicht eines Lkw"],"Es gilt: Schüttdichte < Rohdichte < Reindichte. Mit der Schüttdichte berechnet man z. B. Silo- und Haldeninhalte."],
+[1,"T","Welche Rohstoffe braucht man hauptsächlich für Portlandzementklinker?",["Kalkstein (etwa drei Viertel) und Ton bzw. Mergel","Gips und Anhydrit","Quarzsand und Soda","Bitumen und Splitt"],"Kalkstein liefert CaO, Ton liefert SiO₂, Al₂O₃ und Fe₂O₃; Korrekturstoffe wie Sand oder Eisenerz gleichen fehlende Oxide aus."],
+[3,"T","Was ist nach Abschluss des Abbaus in einem Steinbruch oder Kiessee in der Regel vorgeschrieben?",["Rekultivierung bzw. Renaturierung der Fläche","Die Fläche einzuzäunen und liegen zu lassen","Die Grube mit Hausmüll zu verfüllen","Nichts – der Betreiber entscheidet frei"],"Die Genehmigung legt die Folgenutzung fest, z. B. Biotope, Landwirtschaft oder Naherholung."],
+[1,"T","Was ist eine Lagerstätte?",["Eine natürliche Anreicherung eines Rohstoffs, die wirtschaftlich abgebaut werden kann","Ein Lager für Ersatzteile","Ein Silo für Fertigprodukte","Der Pausenraum"],"Ob ein Vorkommen eine Lagerstätte ist, hängt von Menge, Qualität und Abbaukosten ab."],
+[2,"T","Was bestimmt beim Brecher die Einstellung des Brechspalts?",["Die Produktkorngröße – je kleiner der Spalt, desto feiner das Produkt","Nur die Lautstärke","Die Farbe des Gesteins","Die Schmierstoffmenge"],"Ein kleinerer Spalt liefert feineres Produkt, senkt aber den Durchsatz und erhöht den Verschleiß."],
+[2,"T","Wozu dient ein Vorabsieben (z. B. mit Stangensizer) vor dem Brecher?",["Feines Material am Brecher vorbeizuführen und ihn so zu entlasten","Den Brecher zu schmieren","Das Material zu befeuchten","Große Steine zurück in den Steinbruch zu bringen"],"Was schon fein genug ist, muss nicht gebrochen werden – das spart Energie und Verschleiß und trennt oft lehmige Anteile ab."],
+[2,"T","Was versteht man unter einem geschlossenen Mahlkreislauf?",["Grobes Gut wird nach dem Sichten zur Mühle zurückgeführt","Die Mühle läuft ohne Abluft","Das Mahlgut wird nicht gesichtet","Die Mühle hat keinen Antrieb"],"Im offenen Kreislauf geht das Gut einmal durch die Mühle, im geschlossenen wird Grobgut zurückgeführt – gleichmäßigere Feinheit bei weniger Energie."]
+];
+
+Q.kiln=[
+[2,"T","Bei welcher Brenngut-Temperatur sintert Zementklinker im Drehrohrofen?",["Etwa 1450 °C","Etwa 450 °C","Etwa 900 °C","Etwa 2500 °C"],"In der Sinterzone erreicht das Brenngut rund 1450 °C, die Flamme deutlich mehr. Dabei bilden sich die Klinkerphasen."],
+[2,"T","Was geschieht beim Kalzinieren (Entsäuern) von Kalkstein?",["CaCO₃ zerfällt zu CaO und CO₂","CaO nimmt Wasser auf","Ca(OH)₂ nimmt CO₂ auf","Gips verliert Kristallwasser"],"Ab etwa 800–900 °C wird Kohlendioxid ausgetrieben – im Zementwerk zum größten Teil schon im Kalzinator."],
+[2,"T","Wie strömen Gas und Rohmehl im Zyklonvorwärmer (Wärmetauscher)?",["Im Gegenstrom: heißes Ofengas steigt auf, Rohmehl wandert nach unten","Im Gleichstrom nach unten","Im Kreuzstrom ohne Wärmeübergang","Das Rohmehl wird mit Wasser vorgewärmt"],"Das Rohmehl wird in mehreren Zyklonstufen von den heißen Abgasen aufgeheizt; so wird die Abwärme genutzt."],
+[2,"T","Welche Klinkerphase ist Hauptbestandteil und vor allem für die Anfangs- und Normfestigkeit verantwortlich?",["Alit (C₃S, Tricalciumsilikat)","Belit (C₂S)","Aluminatphase (C₃A)","Ferritphase (C₄AF)"],"Alit macht rund zwei Drittel des Klinkers aus. Belit erhärtet langsam und trägt vor allem zur Spätfestigkeit bei."],
+[2,"T","Welche Klinkerphase reagiert sehr schnell mit Wasser und macht Zement empfindlich gegen Sulfatangriff?",["Aluminatphase (C₃A)","Belit (C₂S)","Alit (C₃S)","Freikalk"],"Für hohen Sulfatwiderstand (SR-Zement) wird der C₃A-Gehalt begrenzt."],
+[2,"T","Warum wird dem Zementklinker beim Mahlen Gips bzw. Anhydrit zugegeben?",["Als Erstarrungsregler, damit der Zement nicht sofort ansteift","Als Farbstoff","Zur Erhöhung der Dichte","Als Brennstoff"],"Ohne Sulfatträger würde C₃A sofort reagieren und der Zementleim schlagartig erstarren."],
+[2,"T","Was bedeutet die Zementbezeichnung CEM II/A-LL 42,5 R?",["Portlandkalksteinzement, Festigkeitsklasse 42,5 (N/mm² nach 28 Tagen), hohe Anfangsfestigkeit","Hochofenzement mit 42,5 % Hüttensand","Portlandzement in 42,5-kg-Säcken","Zement für 42,5 °C Frischbetontemperatur"],"CEM II = Portlandkompositzement, LL = Kalkstein, 42,5 = Festigkeitsklasse, R = hohe Anfangsfestigkeit, N = normale Anfangsfestigkeit."],
+[2,"T","Welcher Hauptbestandteil kennzeichnet Hochofenzement CEM III?",["Hüttensand (granulierte Hochofenschlacke)","Flugasche","Gebrannter Schiefer","Natürliches Puzzolan"],"CEM III enthält viel Hüttensand und entwickelt weniger Hydratationswärme – gut für massige Bauteile."],
+[2,"T","Wie heißt Zement der Hauptart CEM I?",["Portlandzement","Hochofenzement","Puzzolanzement","Kompositzement"],"CEM I besteht aus mindestens 95 % Portlandzementklinker plus Sulfatträger."],
+[2,"T","Was beschreibt der Blaine-Wert eines Zements?",["Die spezifische Oberfläche als Maß für die Mahlfeinheit (cm²/g)","Die Druckfestigkeit nach 28 Tagen","Den Wassergehalt","Die Farbe"],"Je feiner gemahlen, desto größer die Oberfläche und desto schneller die Festigkeitsentwicklung – aber der Energiebedarf steigt."],
+[2,"T","Warum wird Klinker nach dem Ofen schnell im Rostkühler gekühlt?",["Damit die reaktiven Klinkerphasen erhalten bleiben und die Wärme zurückgewonnen wird","Damit er weich wird","Damit er Wasser aufnimmt","Um Gips zu bilden"],"Schnelles Kühlen erhält reaktives Alit; die heiße Kühlerluft wird als Verbrennungsluft in Ofen und Kalzinator genutzt."],
+[3,"T","Was zeigt ein hoher Freikalkgehalt (freies CaO) im Klinker an?",["Der Klinker ist zu schwach gebrannt oder das Rohmehl zu kalkreich","Der Klinker ist zu stark gebrannt","Der Gipsgehalt ist zu hoch","Die Kühlung war zu langsam"],"Freikalk kann später im Beton treiben. Der Leitstand erhöht dann z. B. die Brennleistung oder korrigiert das Rohmehl.","bs"],
+[3,"T","Wodurch werden Stickoxide (NOₓ) im Zementwerk häufig gemindert?",["SNCR-Verfahren: Eindüsen von Ammoniakwasser in den Wärmetauscher","Kühlen der Flamme mit Sand","Zugabe von Gips","Verlängern des Förderbands"],"Ammoniak reduziert NOₓ bei etwa 850–1000 °C zu Stickstoff und Wasser.","bs"],
+[3,"T","Was sind Sekundärbrennstoffe im Zementwerk?",["Aufbereitete Abfälle wie Altreifen oder Kunststofffraktionen, die fossile Brennstoffe ersetzen","Brennstoffe für die Kantine","Ersatzrohstoffe für Gips","Schmierstoffe für den Ofen"],"Hohe Temperaturen und lange Verweilzeiten erlauben eine sichere Verwertung; die Asche wird in den Klinker eingebunden.","bs"],
+[3,"T","Warum bilden sich im Wärmetauscher Ansätze, und womit werden sie entfernt?",["Durch Kreisläufe von Alkalien, Chlor und Schwefel; entfernt mit Luftkanonen oder Hochdruckwasser","Durch zu kalte Luft; entfernt mit Gips","Durch Ölverlust; entfernt mit Fett","Durch Regenwasser; entfernt mit Sand"],"Flüchtige Stoffe verdampfen im Ofen und kondensieren im kühleren Wärmetauscher. Ein Bypass zieht einen Teil der Ofengase ab.","bs"],
+[3,"T","Welche Aufgabe hat die Feuerfestausmauerung im Drehrohrofen?",["Sie schützt den Stahlmantel vor Hitze und Verschleiß","Sie erhöht die Drehzahl","Sie dosiert das Rohmehl","Sie kühlt den Klinker"],"In der Sinterzone werden z. B. Magnesiasteine eingesetzt. Ein Mantelscanner zeigt heiße Stellen bei Ausmauerungsschäden.","bs"],
+[2,"T","Wie lautet die Reaktion beim Löschen von Branntkalk?",["CaO + H₂O → Ca(OH)₂ + Wärme","CaCO₃ → CaO + CO₂","Ca(OH)₂ + CO₂ → CaCO₃ + H₂O","CaSO₄ + 2 H₂O → CaSO₄·2H₂O"],"Das Löschen ist stark exotherm – Branntkalk wird dabei heiß und kann spritzen."],
+[2,"T","Wie erhärtet Luftkalk?",["Durch Aufnahme von CO₂ aus der Luft (Carbonatisierung)","Durch Reaktion mit Wasser unter Luftabschluss","Durch Erhitzen auf 1450 °C","Durch Zugabe von Bitumen"],"Ca(OH)₂ + CO₂ → CaCO₃ + H₂O – damit schließt sich der Kalkkreislauf. Hydraulischer Kalk erhärtet zusätzlich mit Wasser."],
+[3,"T","In welchem Ofentyp wird Stückkalk in Kalkwerken häufig gebrannt?",["Im Schachtofen, z. B. im Gleichstrom-Gegenstrom-Regenerativofen","In der Kugelmühle","Im Autoklaven","Im Hydrozyklon"],"Schachtöfen sind sehr energieeffizient; feinere Körnungen werden auch im Drehrohrofen gebrannt.","bs"],
+[2,"T","Wie lautet die chemische Formel von Gipsstein (Dihydrat)?",["CaSO₄·2H₂O","CaSO₄","CaCO₃","Ca(OH)₂"],"Anhydrit ist wasserfreies CaSO₄; beim Brennen von Gipsstein entsteht Halbhydrat CaSO₄·½H₂O."],
+[2,"T","Was entsteht, wenn Gipsstein bei etwa 120–180 °C gebrannt wird?",["Halbhydrat (Stuckgips)","Branntkalk","Zementklinker","Kalkhydrat"],"Dabei werden 1½ Moleküle Kristallwasser ausgetrieben. Mit Anmachwasser bildet sich wieder Dihydrat."],
+[3,"T","Wie wird α-Halbhydrat, z. B. für hochfeste Formengipse, hergestellt?",["Im Autoklaven unter Dampfdruck","Im offenen Kocher bei Normaldruck","Durch Mahlen ohne Wärme","Durch Zugabe von Zement"],"α-Halbhydrat bildet kompakte Kristalle und braucht weniger Anmachwasser – daher höhere Festigkeit als β-Halbhydrat.","bs"],
+[2,"T","Woher stammt REA-Gips?",["Aus der Rauchgasentschwefelung von Kohlekraftwerken","Aus Meerwasser","Aus der Zementmahlung","Aus Bauschutt"],"Kalkstein bindet das SO₂ der Rauchgase zu Gips. Mit dem Kohleausstieg gewinnen Naturgips und Recyclinggips wieder an Bedeutung."],
+[2,"T","Warum hat Gips eine gute Brandschutzwirkung?",["Beim Erhitzen verdampft das gebundene Kristallwasser und kühlt","Gips ist ein Metall","Gips enthält Löschmittel","Gips reflektiert Flammen"],"Solange Wasser ausgetrieben wird, bleibt die Temperatur auf der Rückseite bei etwa 100 °C."],
+[2,"T","Was ist ein hydraulisches Bindemittel?",["Ein Bindemittel, das mit Wasser erhärtet und auch unter Wasser fest und beständig bleibt","Ein Bindemittel, das nur an der Luft erhärtet","Ein Bindemittel aus Öl","Ein Bindemittel für Hydraulikanlagen"],"Zement und hydraulischer Kalk sind hydraulisch; Luftkalk und Gips sind Luftbindemittel."],
+[2,"T","Was entsteht bei der Hydratation von Zement neben den festigkeitsbildenden Calciumsilikathydraten?",["Calciumhydroxid und Wärme","Kohlendioxid","Wasserstoff","Gips"],"Das Calciumhydroxid macht Beton stark alkalisch (pH etwa 12,5–13) und schützt so die Bewehrung vor Korrosion."],
+[2,"T","Was ist das Ziel der Homogenisierung im Rohmehlsilo?",["Eine gleichmäßige chemische Zusammensetzung des Ofenmehls","Das Rohmehl zu brennen","Den Sand zu waschen","Den Klinker zu kühlen"],"Schwankungen im Rohmehl führen zu ungleichmäßigem Brennen und schwankender Klinkerqualität."],
+[3,"T","Was sagt der Kalkstandard eines Rohmehls aus?",["Wie viel CaO im Verhältnis zu SiO₂, Al₂O₃ und Fe₂O₃ vorhanden ist","Wie viel Kalk ein Lkw laden darf","Wie hart der Kalkstein ist","Wie fein gemahlen wurde"],"Ist der Kalkstandard zu hoch, bleibt Freikalk im Klinker; ist er zu niedrig, entsteht weniger Alit.","bs"],
+[3,"T","Wozu dienen Dosierbandwaagen und ein Online-Analysator vor der Rohmühle?",["Zur Einhaltung der Rohmehlrezeptur durch geregelte Anteile der Rohstoffe","Zur Messung der Ofentemperatur","Zur Druckmessung im Silo","Zur Drehzahlmessung der Mühle"],"Der Analysator (z. B. RFA) prüft die Zusammensetzung, und die Regelung passt die Anteile der Komponenten automatisch an.","bs"],
+[3,"T","Wie ist eine Gipsplatte aufgebaut?",["Gipskern, beidseitig mit Karton ummantelt","Gipskern mit Stahlblech","Zementkern mit Glasvlies","Holzkern mit Gipsputz"],"Der Karton nimmt Zugkräfte auf, der Gipskern Druck – und er sorgt für den Brandschutz.","gf"],
+[3,"T","Wofür steht der Plattentyp H nach DIN EN 520 (z. B. GKBI)?",["Reduzierte Wasseraufnahme (imprägniert)","Hohe Dichte","Hartkarton","Heizungsplatte"],"Imprägnierte Platten eignen sich für häusliche Feuchträume und sind oft an grünlichem Karton erkennbar.","gf"],
+[3,"T","Was verbessert die Feuerschutzplatte (Typ F)?",["Den Zusammenhalt des Kerns bei Brand, z. B. durch Glasfasern","Die Schalldämmung durch Bleieinlagen","Die Wasseraufnahme","Die Biegefestigkeit durch Stahl"],"Glasfasern halten den Gipskern auch nach dem Entwässern zusammen.","gf"],
+[3,"T","Warum wird dem Gipsbrei bei der Plattenherstellung Schaum zugegeben?",["Um Rohdichte und Plattengewicht zu senken","Um die Platte wasserdicht zu machen","Damit der Karton haftet","Um das Abbinden zu stoppen"],"Feine Luftblasen machen den Kern leichter; die Schaummenge wird über das Flächengewicht geregelt.","gf"],
+[3,"T","Warum wird der Plattentrockner in Zonen mit nach hinten sinkender Temperatur betrieben?",["Damit überschüssiges Wasser verdampft, der abgebundene Gips aber nicht wieder entwässert","Damit der Karton nass bleibt","Damit die Platten wachsen","Um Energie für die Kantine zu sparen"],"Solange freies Wasser verdunstet, kühlt die Verdunstung den Kern. Ist die Platte fast trocken, droht sonst Überbrand an den Kanten.","gf"],
+[3,"T","Was passiert auf dem Abbindeband einer Gipsplattenanlage?",["Der Gipsbrei bindet zwischen den Kartonbahnen so weit ab, dass der Strang geschnitten werden kann","Die Platten werden getrocknet","Die Platten werden gestapelt","Der Gips wird gebrannt"],"Danach trennt eine Schere den Endlosstrang in Platten, die gewendet und in den Trockner geführt werden.","gf"],
+[3,"T","Woraus besteht Faserzement heute im Wesentlichen?",["Zement, Wasser, Zellstoff- und Kunststofffasern (z. B. PVA) sowie Zusätze","Zement und Asbest","Gips und Glasfasern","Bitumen und Splitt"],"Asbest ist in Deutschland seit 1993 verboten.","gf"],
+[3,"T","Mit welchem Verfahren werden Faserzementplatten klassisch hergestellt?",["Hatschek-Verfahren mit Rundsieben und Formatwalze","Gießen in Stahlformen mit Aluminiumpulver","Strangpressen wie Ziegel","Walzasphalt-Verfahren"],"Rundsiebe nehmen dünne Faserzementschichten auf; auf der Formatwalze werden sie bis zur gewünschten Dicke aufgewickelt.","gf"],
+[3,"T","Aus welchen Rohstoffen werden Kalksandsteine hergestellt?",["Branntkalk, Sand und Wasser","Zement, Kies und Fasern","Ton und Wasser, gebrannt bei 1000 °C","Gips und Karton"],"Das Massenverhältnis Kalk zu Sand liegt etwa bei 1 : 12.","kp"],
+[3,"T","Unter welchen Bedingungen härten Kalksandsteine?",["Im Autoklaven mit gesättigtem Dampf bei etwa 160–220 °C und bis rund 16 bar","An der Luft bei Raumtemperatur","Im Brennofen bei 1450 °C","Unter Wasser im Becken"],"Kalk reagiert mit der Oberfläche der Quarzkörner zu Calciumsilikathydraten (CSH), die die Körner fest verkitten.","kp"],
+[3,"T","Wozu dient der Reaktor in einem Kalksandsteinwerk?",["Der Branntkalk löscht im Kalk-Sand-Gemisch ab, bevor gepresst wird","Er härtet die fertigen Steine","Er brennt den Kalk","Er trocknet den Sand"],"Würde der Kalk erst nach dem Pressen löschen, würde die Volumenzunahme die Rohlinge zerstören.","kp"],
+[3,"T","Welches Format hat ein Normalformat-Stein (NF)?",["240 × 115 × 71 mm","240 × 115 × 52 mm","300 × 175 × 238 mm","500 × 250 × 200 mm"],"Dünnformat (DF) misst 240 × 115 × 52 mm; größere Formate werden als Vielfache angegeben (2DF, 3DF …).","kp"],
+[3,"T","Was bewirkt Aluminiumpulver bzw. -paste bei der Porenbetonherstellung?",["Es reagiert im alkalischen Brei zu Wasserstoffgas, das Poren bildet und die Masse auftreibt","Es färbt den Stein silbern","Es beschleunigt nur das Erstarren","Es dient als Bewehrung"],"Der Wasserstoff entweicht später und wird durch Luft ersetzt. Die vielen Poren sorgen für gute Wärmedämmung.","kp"],
+[3,"T","Wann wird der Porenbeton-Rohblock (Kuchen) mit Drähten geschnitten?",["Im angesteiften, noch grünen Zustand vor dem Autoklavieren","Nach dem Autoklavieren mit Diamantsägen","Direkt nach dem Gießen im flüssigen Zustand","Erst auf der Baustelle"],"Der Kuchen ist dann standfest, aber weich genug für Schneiddrähte. Schnittreste gehen als Rückgut zurück in die Mischung.","kp"],
+[3,"T","Welche Rohdichte ist für Porenbeton typisch?",["Etwa 300–800 kg/m³","Etwa 2400 kg/m³","Etwa 1800–2200 kg/m³","Etwa 7850 kg/m³"],"Je niedriger die Rohdichte, desto besser die Wärmedämmung – aber desto geringer die Festigkeit.","kp"],
+[3,"T","Welche Mineralphase gibt Porenbeton und Kalksandstein nach dem Autoklavieren ihre Festigkeit?",["Tobermorit bzw. Calciumsilikathydrate","Ettringit","Alit","Halbhydrat"],"Unter Dampfdruck bilden Ca(OH)₂ und SiO₂ kristalline CSH-Phasen wie Tobermorit.","kp"],
+[2,"T","Was beschreibt der Wasserzementwert (w/z-Wert)?",["Masse Wasser geteilt durch Masse Zement","Volumen Wasser geteilt durch Volumen Beton","Zementgehalt pro m³","Wasseraufnahme des Festbetons"],"Je höher der w/z-Wert, desto mehr Kapillarporen entstehen – Festigkeit und Dauerhaftigkeit sinken."],
+[2,"T","Was bedeutet die Druckfestigkeitsklasse C30/37?",["Mindestdruckfestigkeit 30 N/mm² am Zylinder bzw. 37 N/mm² am 150-mm-Würfel nach 28 Tagen","30 % Zement und 37 % Kies","Zementgehalt 300 bis 370 kg/m³","Ausbreitmaß 300 bis 370 mm"],"Der erste Wert gilt für Zylinder (150/300 mm), der zweite für Würfel mit 150 mm Kantenlänge."],
+[2,"T","Wofür steht die Expositionsklasse XF?",["Frostangriff mit oder ohne Taumittel","Karbonatisierung","Meerwasser","Verschleiß"],"XC Karbonatisierung, XD Chloride (z. B. Tausalz), XS Meerwasser, XF Frost, XA chemischer Angriff, XM Verschleiß."],
+[2,"T","Welche Expositionsklasse beschreibt Bewehrungskorrosion durch Karbonatisierung?",["XC","XA","XM","XF"],"Bei Karbonatisierung sinkt der pH-Wert im Beton; der Korrosionsschutz der Bewehrung geht verloren."],
+[2,"T","Welche Konsistenzklasse entspricht einem Ausbreitmaß von 420–480 mm (weich)?",["F3","F1","F5","S1"],"F1 steif, F2 plastisch, F3 weich, F4 sehr weich, F5 fließfähig, F6 sehr fließfähig."],
+[2,"T","Welches Betonzusatzmittel wird für hohen Frost-Tausalz-Widerstand (XF4) eingesetzt?",["Luftporenbildner (LP)","Verzögerer (VZ)","Beschleuniger (BE)","Pigment"],"LP erzeugt viele kleine Luftporen, in die gefrierendes Wasser ausweichen kann."],
+[2,"T","Wofür wird ein Verzögerer (VZ) eingesetzt?",["Bei langen Transportwegen oder hohen Temperaturen, um das Erstarren hinauszuzögern","Damit der Beton schneller fest wird","Um Luftporen zu erzeugen","Um den Beton zu färben"],"So bleibt der Beton länger verarbeitbar, z. B. bei großen Betonagen im Sommer."],
+[2,"T","Was bewirkt ein Fließmittel (FM)?",["Es macht den Beton bei gleichem Wassergehalt deutlich fließfähiger oder spart Wasser","Es erhöht den w/z-Wert","Es verlangsamt die Festigkeitsentwicklung stark","Es macht den Beton wasserdicht"],"Fließmittel ermöglichen niedrige w/z-Werte bei guter Verarbeitbarkeit – wichtig für hochfeste und selbstverdichtende Betone."],
+[2,"T","Welcher Betonzusatzstoff ist ein Typ-II-Zusatzstoff (puzzolanisch oder latent hydraulisch)?",["Steinkohlenflugasche","Gesteinsmehl","Farbpigment","Kunststofffasern"],"Typ II: Flugasche, Silikastaub, Hüttensandmehl – sie dürfen teilweise auf Zementgehalt und w/z-Wert angerechnet werden."],
+[2,"T","Welche Sieblinie nach DIN 1045-2 kennzeichnet eine grobe Kornzusammensetzung mit geringem Wasseranspruch?",["Sieblinie A","Sieblinie C","Sieblinie U","Sieblinie F"],"A ist grob, B mittel, C fein; U steht für Ausfallkörnung. Der Bereich zwischen A und B gilt als besonders günstig."],
+[3,"T","Wie lange darf es im Regelfall nach der ersten Wasserzugabe bis zur vollständigen Entladung eines Fahrmischers höchstens dauern?",["90 Minuten","30 Minuten","3 Stunden","Unbegrenzt bei laufender Trommel"],"Bei Fahrzeugen ohne Rührwerk sind es 45 Minuten. Verzögerer können die Verarbeitbarkeitszeit verlängern.","tb"],
+[3,"T","Welche Frischbetontemperatur gilt nach DIN 1045-2 allgemein?",["Mindestens +5 °C und höchstens +30 °C","Mindestens 0 °C, höchstens 50 °C","Genau 20 °C","Mindestens 15 °C"],"Bei Frost gelten höhere Mindestwerte; bei Hitze hilft z. B. kaltes Wasser oder ein Verzögerer.","tb"],
+[3,"T","Warum muss die Oberflächenfeuchte der Gesteinskörnung bei der Dosierung berücksichtigt werden?",["Das Wasser im Sand zählt zum Zugabewasser; sonst steigt der w/z-Wert","Weil nasser Sand leichter ist","Weil der Mischer sonst rostet","Weil die Feuchte nur die Farbe ändert"],"Die Anlage erhöht die Sandmenge um das enthaltene Wasser und senkt das Zugabewasser entsprechend.","tb"],
+[3,"T","Was geschieht in einer Restbetonrecyclinganlage?",["Restbeton wird ausgewaschen: Gesteinskörnung und Restwasser werden getrennt und wiederverwendet","Restbeton wird gebrannt","Restbeton wird in den Kiessee gekippt","Restbeton wird mit Bitumen gemischt"],"Restwasser darf unter festgelegten Bedingungen (DIN EN 1008) wieder als Zugabewasser eingesetzt werden.","tb"],
+[3,"T","Welche Mischer sind in Transportbetonwerken üblich?",["Zwangsmischer, z. B. Doppelwellen- oder Tellermischer","Freifallmischer aus Holz","Hydrozyklone","Kugelmühlen"],"Zwangsmischer mischen mit Mischwerkzeugen intensiv und schnell – für gleichmäßige Betonqualität.","tb"],
+[3,"T","Was steht unter anderem auf dem Lieferschein für Transportbeton?",["Festigkeits- und Expositionsklasse, Konsistenz, Größtkorn, Menge und Zeitpunkt der Beladung","Nur der Preis","Nur das Kennzeichen des Fahrmischers","Die Telefonnummer des Baggerfahrers"],"Der Lieferschein belegt, dass der gelieferte Beton der Bestellung entspricht – und wann die erste Wasserzugabe war.","tb"],
+[3,"T","Was bezeichnet man als werkseigene Produktionskontrolle (WPK)?",["Die ständige Eigenüberwachung der Produktion durch den Hersteller","Die Kontrolle durch die Polizei","Die Arbeitszeitkontrolle","Die Lieferscheinprüfung auf der Baustelle"],"Zur WPK gehören Prüfungen von Ausgangsstoffen, Anlagen und Beton; eine anerkannte Stelle überwacht zusätzlich (Fremdüberwachung).","tb"],
+[3,"T","Was ist ein selbstverdichtender Beton (SVB)?",["Beton, der ohne Rütteln allein durch Schwerkraft fließt und entlüftet","Beton mit Rüttler im Mischer","Erdfeuchter Beton","Beton ohne Zement"],"SVB braucht viel Mehlkorn und Fließmittel; geprüft wird das Setzfließmaß.","tb"],
+[2,"T","Wie heißt Beton mit einer Trockenrohdichte zwischen 2000 und 2600 kg/m³?",["Normalbeton","Leichtbeton","Schwerbeton","Porenbeton"],"Leichtbeton liegt darunter, Schwerbeton (z. B. für Strahlenschutz) darüber."],
+[2,"T","Warum muss junger Beton nachbehandelt werden?",["Um ihn vor zu frühem Austrocknen zu schützen, damit der Zement ausreichend hydratisiert","Um ihn zu färben","Damit er schneller abkühlt","Um den w/z-Wert zu erhöhen"],"Abdecken, Feuchthalten oder Nachbehandlungsmittel verhindern Schwindrisse und eine poröse Randzone."],
+[2,"T","Was begrenzt das Größtkorn der Gesteinskörnung im Beton?",["Bauteilabmessungen, Bewehrungsabstand und Betondeckung","Die Farbe des Zements","Die Außentemperatur","Die Fahrmischergröße"],"Das Korn muss sicher zwischen den Bewehrungsstäben hindurchpassen."],
+[3,"T","Wie werden Betonpflastersteine typischerweise hergestellt?",["Auf Steinformmaschinen durch Rütteln und Pressen von erdfeuchtem Beton, sofort entschalt","Durch Gießen von fließfähigem Beton in Holzformen","Durch Brennen im Tunnelofen","Durch Sägen aus Naturstein"],"Erdfeuchter Beton ist nach dem Verdichten sofort standfest; die Steine erhärten danach in Härtekammern.","vb"],
+[3,"T","Was ist bei Pflastersteinen der Vorsatzbeton?",["Eine dünne, oft farbige, feinkörnige Deckschicht auf dem Kernbeton","Der Beton für das Fundament","Ein Beton ohne Zement","Der Beton für Bordsteine"],"Der Vorsatz bestimmt Optik und Verschleißwiderstand, der Kernbeton die Tragfähigkeit.","vb"],
+[3,"T","Wozu dient Trennmittel (Schalöl) in der Fertigteilproduktion?",["Damit sich der Beton nach dem Erhärten sauber von der Schalung löst","Zur Erhöhung der Festigkeit","Zur Kühlung des Betons","Als Bewehrungsersatz"],"Zu viel Trennmittel kann Flecken und Poren in der Sichtfläche verursachen – dünn und gleichmäßig auftragen.","vb"],
+[3,"T","Warum muss bei Stahlbetonfertigteilen die Betondeckung eingehalten werden?",["Sie schützt die Bewehrung vor Korrosion und Brand und sichert den Verbund","Damit das Teil leichter wird","Damit man die Bewehrung sieht","Sie ist nur optisch wichtig"],"Abstandhalter halten den Bewehrungskorb in der richtigen Lage.","vb"],
+[3,"T","Warum werden Fertigteile häufig wärmebehandelt?",["Um die Festigkeitsentwicklung zu beschleunigen und früher entschalen zu können","Um den Zement zu brennen","Um Wasser hinzuzufügen","Damit der Beton weich bleibt"],"Die Temperatur wird begrenzt (meist höchstens etwa 60 °C) und langsam gesteigert, sonst drohen Risse und Festigkeitsverluste.","vb"],
+[3,"T","Wie entstehen weiße Kalkausblühungen auf Betonwaren?",["Gelöstes Calciumhydroxid wandert an die Oberfläche und reagiert mit CO₂ zu Calciumcarbonat","Durch zu viel Pigment","Durch Schimmelpilz","Durch Meersalz im Zement"],"Ausblühungen sind ein optischer Mangel und verschwinden oft mit der Zeit durch Bewitterung.","vb"],
+[3,"T","Was ist das Spannbettverfahren?",["Spannstähle werden vor dem Betonieren gespannt und nach dem Erhärten gelöst; der Beton steht dann unter Druckvorspannung","Ein Verfahren zum Spannen von Förderbändern","Eine Methode zum Schneiden von Porenbeton","Ein Verfahren zur Bitumenprüfung"],"So entstehen z. B. Spannbetonhohldielen und -binder mit sofortigem Verbund.","vb"],
+[3,"T","Womit wird frischer Beton in Fertigteilwerken verdichtet?",["Mit Innenrüttlern, Außenrüttlern an der Schalung oder Rütteltischen","Mit Kugelmühlen","Ausschließlich mit Holzstampfern","Mit Druckluftlanzen"],"Rütteln treibt die Luft aus und lässt den Beton die Schalung vollständig füllen.","vb"],
+[3,"T","Was ist Asphalt?",["Ein Gemisch aus Bitumen als Bindemittel und Gesteinskörnungen einschließlich Füller","Ein Naturstein","Beton mit Teer","Ein reines Erdölprodukt ohne Gestein"],"Bitumen wird aus Erdöl gewonnen und verklebt die Gesteinskörner.","as"],
+[3,"T","Was bedeutet die Bitumenbezeichnung 50/70?",["Nadelpenetration zwischen 50 und 70 (in 0,1 mm) – ein Maß für die Härte","50 % Bitumen, 70 % Gestein","Einbautemperatur 50 bis 70 °C","Erweichungspunkt 50 bis 70 °C"],"Je kleiner die Penetration, desto härter das Bitumen. 70/100 ist weicher als 50/70.","as"],
+[3,"T","Welche Aufgabe hat die Trockentrommel einer Asphaltmischanlage?",["Sie trocknet und erhitzt die kalt dosierten Gesteinskörnungen","Sie mischt Bitumen und Gestein","Sie kühlt das Mischgut","Sie zerkleinert Asphaltschollen"],"Danach wird das heiße Gestein über das Heißelevator zur Siebmaschine gefördert.","as"],
+[3,"T","Was ist Gussasphalt?",["Ein hohlraumfreier, gießbarer Asphalt, der sehr heiß (etwa 220–250 °C) eingebaut und nicht gewalzt wird","Ein kalt eingebauter Asphalt","Ein offenporiger Flüsterasphalt","Ein Asphalt für Tragschichten"],"Wegen des hohen Bindemittel- und Füllergehalts ist er wasserdicht – typisch für Brücken und Parkdecks.","as"],
+[3,"T","Was bedeutet die Bezeichnung AC 11 D S?",["Asphaltbeton, Größtkorn 11 mm, Deckschicht, für besondere Beanspruchung","Asphalt mit 11 % Bitumen","Gussasphalt mit 11 mm Schichtdicke","Asphalttragschicht, Sieblinie D"],"AC = Asphaltbeton; T, B, D = Trag-, Binder-, Deckschicht; S, N, L = besondere, normale, leichte Beanspruchung.","as"],
+[3,"T","Warum wird Asphaltgranulat oft in einer Paralleltrommel erwärmt?",["Damit es schonend getrennt erwärmt wird, ohne das Bitumen zu überhitzen","Um Gussasphalt zu kühlen","Um Bitumen herzustellen","Um Sand zu waschen"],"Recyclingasphalt spart Bitumen und Gestein. Teer- bzw. pechhaltiger Ausbauasphalt (PAK) darf jedoch nicht heiß wiederverwendet werden.","as"],
+[3,"T","Was ist Splittmastixasphalt (SMA)?",["Ein Deckschichtasphalt mit hohem Splittanteil und stabilisierenden Zusätzen (z. B. Fasern), sehr verformungsbeständig","Ein Asphalt ohne Bitumen","Ein Gussasphalt für Innenräume","Ein Tragschichtmaterial aus Recycling"],"Das Splittgerüst trägt die Last; der Mastix aus Bitumen, Füller und Sand füllt die Hohlräume.","as"],
+[3,"T","Wozu dient die Siebmaschine hinter dem Heißelevator einer Chargen-Asphaltmischanlage?",["Sie trennt das heiße Gestein in Fraktionen, die in Heißsilos lagern und dann genau verwogen werden","Sie entstaubt das Bitumen","Sie mischt Füller mit Wasser","Sie zerkleinert das Gestein"],"So kann jede Charge exakt nach Rezeptur zusammengesetzt werden.","as"],
+[3,"T","Was geschieht mit dem Staub aus der Entstaubungsanlage der Asphaltmischanlage?",["Er wird als Eigenfüller wieder dem Mischgut zugegeben","Er wird ins Abwasser gespült","Er wird als Sand verkauft","Er wird verbrannt"],"Reicht er nicht aus, wird Fremdfüller (meist Kalksteinmehl) zudosiert.","as"],
+[3,"T","Warum gewinnt temperaturabgesenkter Asphalt an Bedeutung?",["Er senkt Energieverbrauch sowie Dämpfe und Aerosole beim Einbau","Er enthält kein Bitumen","Er braucht keine Walzen","Er ist nur für den Winter"],"Zusätze wie Wachse oder Schaumbitumen erlauben niedrigere Misch- und Einbautemperaturen – gut für Gesundheitsschutz und Klima.","as"],
+[3,"T","Welche Aufgabe hat der Asphaltfertiger auf der Baustelle?",["Mischgut gleichmäßig verteilen und mit der Bohle vorverdichten","Bitumen mit Gestein mischen","Gestein trocknen","Bitumen herstellen"],"Danach verdichten Walzen die Schicht auf den geforderten Verdichtungsgrad.","as"]
+];
+Q.lab=[
+[1,"T","Warum muss eine Probe repräsentativ sein?",["Sie soll die Eigenschaften der ganzen Liefermenge bzw. Charge richtig widerspiegeln","Damit sie möglichst klein ist","Damit sie gut aussieht","Weil sie sonst nicht in den Ofen passt"],"Proben werden an mehreren Stellen bzw. zu mehreren Zeitpunkten genommen und zu einer Sammelprobe vereinigt."],
+[1,"T","Womit wird eine Laborprobe aus Gesteinskörnung gleichmäßig verkleinert?",["Mit einem Riffelteiler oder durch Kegeln und Vierteln","Mit dem Hammer","Durch Abschöpfen von oben","Durch Sieben"],"Beide Verfahren teilen die Probe so, dass jede Teilprobe die gleiche Kornzusammensetzung hat."],
+[1,"T","Wie wird eine Probe zur Bestimmung des Wassergehalts üblicherweise getrocknet?",["Bei etwa 105–110 °C bis zur Massenkonstanz","Bei 50 °C für 10 Minuten","Bei 950 °C","Bei Raumtemperatur über Nacht"],"Massenkonstanz heißt: Zwei Wägungen im Abstand unterscheiden sich nicht mehr nennenswert."],
+[2,"T","Was wird bei einer Siebanalyse ermittelt?",["Die Korngrößenverteilung (Sieblinie)","Die chemische Zusammensetzung","Die Festigkeit","Die Farbe"],"Die Rückstände auf jedem Sieb werden gewogen und als Siebdurchgang in M.-% über der Siebweite aufgetragen."],
+[2,"T","Wozu dient eine Waschsiebung vor der Trockensiebung?",["Um Feinanteile ≤ 0,063 mm, die an groben Körnern haften, vollständig zu erfassen","Um die Probe zu kühlen","Um die Probe schwerer zu machen","Um die Siebe zu reinigen"],"Feinanteile (abschlämmbare Bestandteile) sind für die Betonqualität wichtig."],
+[2,"T","Wie wird der Glühverlust von Zement oder Rohmehl bestimmt?",["Probe bei etwa 950 °C glühen und den Masseverlust in % angeben","Probe in Wasser kochen","Probe sieben","Probe mit Säure färben"],"Ausgetrieben werden vor allem CO₂ aus Carbonaten und gebundenes Wasser."],
+[2,"T","Woraus besteht Normmörtel für die Zementprüfung nach DIN EN 196-1?",["450 g Zement, 1350 g Normsand, 225 g Wasser","1 kg Zement und 1 l Wasser","500 g Zement, 500 g Kies, 500 g Wasser","Nur Zement und Wasser"],"Das entspricht w/z = 0,5. Prismen 40 × 40 × 160 mm werden auf Biegezug- und Druckfestigkeit geprüft."],
+[2,"T","Womit wird der Erstarrungsbeginn von Zementleim geprüft?",["Mit dem Vicat-Gerät (Nadel)","Mit dem Ausbreittisch","Mit dem Riffelteiler","Mit dem Le-Chatelier-Ring"],"Der Erstarrungsbeginn ist erreicht, wenn die Nadel nicht mehr bis kurz über den Boden eindringt."],
+[2,"T","Was wird mit dem Le-Chatelier-Ring geprüft?",["Die Raumbeständigkeit (Treiben) des Zements","Die Mahlfeinheit","Den Luftgehalt","Die Rohdichte"],"Freikalk oder Magnesia können beim späten Ablöschen das Volumen vergrößern und den Beton zerstören."],
+[2,"T","Wie wird das Ausbreitmaß von Frischbeton bestimmt?",["Kegelstumpfform auf dem Ausbreittisch füllen, abziehen, Tischplatte 15-mal anheben und fallen lassen, Durchmesser messen","Beton in einen Würfel füllen und wiegen","Beton 28 Tage lagern und drücken","Beton sieben"],"Der Mittelwert zweier rechtwinklig gemessener Durchmesser ergibt das Ausbreitmaß in mm."],
+[2,"T","In welchem Alter wird die Normdruckfestigkeit von Beton geprüft?",["Nach 28 Tagen","Nach 1 Tag","Nach 7 Stunden","Nach einem Jahr"],"Bei langsam erhärtenden Betonen kann ein späteres Prüfalter vereinbart werden."],
+[2,"T","Womit wird der Luftgehalt von Frischbeton gemessen?",["Mit dem Luftporentopf (Druckausgleichsverfahren)","Mit dem Pyknometer","Mit dem Riffelteiler","Mit der Bügelmessschraube"],"Wichtig bei LP-Beton für hohen Frost-Tausalz-Widerstand."],
+[2,"T","Welches Verfahren bestimmt schnell die chemische Zusammensetzung (Oxide) von Rohmehl und Zement?",["Röntgenfluoreszenzanalyse (RFA)","Siebanalyse","Vicat-Prüfung","Ausbreitversuch"],"Die Proben werden als Pressling oder Schmelztablette gemessen; viele Werke nutzen automatische Labore."],
+[2,"T","Was ist der Unterschied zwischen Kalibrieren und Justieren?",["Kalibrieren stellt die Abweichung fest und dokumentiert sie, Justieren stellt das Gerät neu ein","Beides ist dasselbe","Justieren macht nur das Eichamt","Kalibrieren heißt reparieren"],"Eichen ist eine amtliche Prüfung, z. B. für Fahrzeugwaagen im geschäftlichen Verkehr."],
+[1,"T","Was ist ein systematischer Messfehler?",["Ein Fehler, der immer in gleicher Richtung und Größe auftritt, z. B. durch eine falsch eingestellte Waage","Ein zufälliger Ablesefehler","Ein Fehler, der nie vorkommt","Ein Tippfehler im Protokoll"],"Systematische Fehler lassen sich korrigieren; zufällige Fehler streuen und werden durch Mehrfachmessungen verringert."],
+[1,"T","Was ist Parallaxe beim Ablesen eines Messgeräts?",["Ein Ablesefehler, wenn man schräg statt senkrecht auf Skala und Zeiger schaut","Ein Messgerät für Winkel","Eine Prüfmethode für Beton","Ein Stromfehler"],"Immer senkrecht auf die Skala blicken."],
+[2,"A","Wofür werden Qualitätsregelkarten in der Produktion verwendet?",["Um Prozesswerte über die Zeit mit Warn- und Eingriffsgrenzen zu überwachen","Für die Urlaubsplanung","Zur Lagerverwaltung von Ersatzteilen","Als Lieferschein"],"Liegt ein Wert außerhalb der Eingriffsgrenze oder zeigt sich ein Trend, wird eingegriffen."],
+[2,"T","Was ist die Reindichte eines Stoffs?",["Masse je Volumen ohne Poren und Hohlräume","Masse je Volumen einschließlich Poren","Masse je Volumen des Haufwerks","Masse je Fläche"],"Sie wird z. B. mit dem Pyknometer an fein gemahlenem Material bestimmt."],
+[3,"T","Was ist eine Rückstellprobe?",["Eine aufbewahrte Probe einer Charge, um bei Reklamationen später nachprüfen zu können","Eine Probe, die zurückgeschickt wird","Eine fehlerhafte Probe","Eine Probe für das Fehlerheft"],"Rückstellproben werden eindeutig beschriftet und für eine festgelegte Zeit gelagert."],
+[2,"T","Welche Kornform ist bei Gesteinskörnungen für Beton und Asphalt meist erwünscht?",["Gedrungen (kubisch)","Plattig","Stängelig (nadelförmig)","Hohl"],"Plattige und längliche Körner verschlechtern Verarbeitbarkeit und Festigkeit; geprüft wird z. B. die Kornformkennzahl."],
+[1,"T","Wofür steht die Norm DIN EN ISO 9001?",["Anforderungen an ein Qualitätsmanagementsystem","Umweltmanagement","Arbeitsschutzmanagement","Zementzusammensetzung"],"ISO 14001 regelt das Umwelt-, ISO 45001 das Arbeitsschutz- und ISO 50001 das Energiemanagement."],
+[1,"T","Was bedeutet der PDCA-Zyklus im Qualitätsmanagement?",["Plan – Do – Check – Act (planen, ausführen, prüfen, verbessern)","Prüfen – Dokumentieren – Korrigieren – Archivieren","Produktion – Dosierung – Control – Auslieferung","Pause – Dienst – Check – Abend"],"Der Zyklus beschreibt die kontinuierliche Verbesserung."],
+[2,"A","Welcher Kennwert beschreibt die Streuung der Messwerte einer Prüfserie um den Mittelwert?",["Die Standardabweichung","Das Maximum","Die Summe","Die Anzahl"],"Der Mittelwert beschreibt die Lage, die Standardabweichung die Streuung."],
+[3,"T","Welche Prüfung gibt Auskunft über die Wasserundurchlässigkeit von Festbeton?",["Wassereindringtiefe unter Druck","Ausbreitmaß","Vicat-Nadel","Glühverlust"],"Ein Probekörper wird 72 Stunden mit Wasser unter Druck beaufschlagt, dann gespalten und die Eindringtiefe gemessen.","tb"],
+[3,"T","Wie wird der Bindemittelgehalt von Asphaltmischgut im Labor bestimmt?",["Durch Extraktion des Bitumens mit Lösemittel und Rückwiegen der Gesteinskörnung","Durch Glühen bei 950 °C mit Wasser","Mit der Vicat-Nadel","Mit dem Ausbreitversuch"],"Die extrahierte Gesteinskörnung wird anschließend gesiebt, um auch die Sieblinie zu kontrollieren.","as"],
+[3,"T","Was ist ein Marshall-Probekörper?",["Ein verdichteter Asphaltprobekörper zur Bestimmung von Raumdichte und Hohlraumgehalt","Ein Betonwürfel","Ein Gipsprisma","Ein Kalksandstein-Prüfstein"],"Der Verdichtungsgrad auf der Baustelle wird auf die Marshall-Raumdichte bezogen.","as"],
+[3,"T","Mit welcher Prüfung wird der Erweichungspunkt von Bitumen bestimmt?",["Ring-und-Kugel-Verfahren","Vicat-Nadel","Ausbreitversuch","Le-Chatelier-Ring"],"Eine Stahlkugel sinkt im erwärmten Bitumen durch einen Ring – die Temperatur dabei ist der Erweichungspunkt.","as"],
+[3,"T","Welche Eigenschaften von Gipsplatten werden u. a. regelmäßig geprüft?",["Biegebruchlast, Flächengewicht und Kartonhaftung","Ausbreitmaß","Druckfestigkeit am 150-mm-Würfel","Bitumengehalt"],"Die Anforderungen stehen in DIN EN 520.","gf"],
+[3,"T","Wie wird die Druckfestigkeit von Kalksandsteinen ermittelt?",["Steine werden zwischen Druckplatten bis zum Bruch belastet; Bruchkraft geteilt durch Fläche","Durch Ritzen mit dem Fingernagel","Durch Wiegen unter Wasser","Durch Messen der Länge"],"Die Druckfestigkeitsklasse (z. B. 12 oder 20) entspricht der Mindestdruckfestigkeit in N/mm².","kp"],
+[3,"T","Was prüft man an Betonpflastersteinen u. a., um ihre Dauerhaftigkeit nachzuweisen?",["Spaltzugfestigkeit, Wasseraufnahme und Frost-Tausalz-Widerstand","Ausbreitmaß und Luftgehalt","Glühverlust und Blaine-Wert","Bitumengehalt"],"Die Anforderungen stehen in DIN EN 1338.","vb"],
+[3,"T","Was misst man im Zementwerk u. a. am Klinker, um den Brennprozess zu überwachen?",["Freikalkgehalt und Litergewicht","Ausbreitmaß","Bitumengehalt","Kartonhaftung"],"Ein niedriges Litergewicht und hoher Freikalk deuten auf schwach gebrannten Klinker hin.","bs"]
+];
+
+Q.workshop=[
+[1,"T","Welche Ablesegenauigkeit hat ein Messschieber mit 1/20-Nonius?",["0,05 mm","0,1 mm","0,02 mm","0,01 mm"],"1/10-Nonius: 0,1 mm, 1/20-Nonius: 0,05 mm, 1/50-Nonius: 0,02 mm."],
+[1,"T","Welche Ablesegenauigkeit hat eine übliche Bügelmessschraube?",["0,01 mm","0,1 mm","0,05 mm","1 mm"],"Spindelsteigung 0,5 mm, die Trommel hat 50 Teilstriche: 0,5 mm / 50 = 0,01 mm."],
+[1,"T","Was gilt beim Prüfen einer Bohrung mit dem Grenzlehrdorn?",["Die Gutseite muss hineingehen, die rot markierte Ausschussseite darf nicht hineingehen","Beide Seiten müssen hineingehen","Keine Seite darf hineingehen","Nur die Ausschussseite muss passen"],"Lehren prüfen nur, ob das Maß innerhalb der Toleranz liegt – sie liefern keinen Zahlenwert."],
+[1,"A","Wie berechnet man die Maßtoleranz?",["Höchstmaß minus Mindestmaß","Nennmaß plus oberes Abmaß","Nennmaß geteilt durch zwei","Istmaß minus Nennmaß"],"Beispiel: 50,1 mm − 49,9 mm = 0,2 mm."],
+[2,"A","Welche Passungsart beschreibt ⌀ 40 H7/g6?",["Spielpassung","Übermaßpassung (Presspassung)","Übergangspassung","Keine Passung"],"Bei Einheitsbohrung H ergeben die Wellen f, g und h Spiel, s und u ergeben Übermaß."],
+[1,"T","In welche Richtung zeigen die Zähne beim Einspannen des Sägeblatts in eine Handbügelsäge?",["In Stoßrichtung (vom Griff weg)","Zum Griff hin","Abwechselnd","Das ist egal"],"Die Handbügelsäge schneidet auf Stoß; der Rückweg erfolgt ohne Druck."],
+[1,"T","Welchen Kernlochdurchmesser bohrt man für ein Gewinde M10?",["8,5 mm","10 mm","9,5 mm","7 mm"],"Faustformel: Kernloch ≈ Nenndurchmesser − Steigung. M10 hat P = 1,5 mm → 8,5 mm."],
+[1,"T","Welchen Spitzenwinkel hat ein Spiralbohrer für Stahl üblicherweise?",["118°","90°","60°","180°"],"Für andere Werkstoffe gibt es abweichende Spitzenwinkel."],
+[1,"T","Wovon hängt die richtige Drehzahl beim Bohren ab?",["Von Schnittgeschwindigkeit und Bohrerdurchmesser","Von der Farbe der Maschine","Nur von der Werkstückdicke","Von der Uhrzeit"],"n = vc · 1000 / (π · d). Große Bohrer brauchen eine kleinere Drehzahl."],
+[1,"T","Wofür steht das Schweißverfahren MAG?",["Metall-Aktivgasschweißen mit abschmelzender Drahtelektrode","Manuelles Autogenschweißen","Magnetisches Schweißen","Metall-Argonschweißen ohne Draht"],"Als Schutzgas dient CO₂ oder ein Argon-CO₂-Gemisch; typisch für Stahlbau und Reparaturen."],
+[1,"T","Welche Elektrode wird beim WIG-Schweißen verwendet?",["Eine nicht abschmelzende Wolframelektrode","Eine umhüllte Stabelektrode","Eine abschmelzende Drahtelektrode","Keine Elektrode"],"Der Zusatzwerkstoff wird getrennt von Hand zugeführt; Schutzgas ist meist Argon."],
+[1,"T","Welche Kennfarbe hat die Schulter einer Acetylenflasche?",["Kastanienbraun","Weiß","Grün","Gelb"],"Sauerstoff: weiß, Argon: dunkelgrün, CO₂: grau, Stickstoff: schwarz."],
+[2,"T","Warum wird Manganhartstahl für Brechbacken und Schlagleisten verwendet?",["Er verfestigt sich unter Schlag und Druck an der Oberfläche stark und bleibt innen zäh","Weil er besonders leicht ist","Weil er nicht rostet","Weil er billig und weich ist"],"Die Kaltverfestigung erzeugt eine harte Verschleißschicht über einem zähen Kern."],
+[2,"T","Wie erhalten verschlissene Brecher- oder Mühlenteile oft eine neue Verschleißschicht?",["Durch Auftragschweißen mit Hartauftragselektroden","Durch Lackieren","Durch Verzinken","Durch Aufkleben von Gummi"],"So lassen sich teure Teile mehrfach aufarbeiten."],
+[1,"T","Wie hoch ist der Kohlenstoffgehalt von Stahl höchstens?",["Etwa 2 %","Etwa 10 %","Etwa 0,01 %","Etwa 5 %"],"Darüber spricht man von Gusseisen. Mehr Kohlenstoff macht Stahl härter, aber spröder."],
+[1,"T","Was bedeutet die Werkstoffbezeichnung S235JR?",["Baustahl mit einer Mindeststreckgrenze von 235 N/mm²","Stahl mit 2,35 % Kohlenstoff","Edelstahl mit 23,5 % Chrom","Gusseisen mit 235 N/mm² Zugfestigkeit"],"S = Stahlbau, 235 = Mindeststreckgrenze in N/mm², JR = Kerbschlagarbeit bei Raumtemperatur."],
+[2,"T","Was sagt die Bezeichnung X5CrNi18-10 aus?",["Hochlegierter, nichtrostender Stahl mit 0,05 % C, 18 % Chrom und 10 % Nickel","Unlegierter Baustahl","Gusseisen mit 5 % Chrom","Kunststoff mit Glasfasern"],"Das X steht für hochlegiert; die Legierungsgehalte stehen dann direkt in Prozent."],
+[2,"T","Wie heißt die Wärmebehandlung Härten plus Anlassen bei hoher Temperatur?",["Vergüten","Normalglühen","Weichglühen","Spannungsarmglühen"],"Vergüten liefert hohe Festigkeit bei guter Zähigkeit, z. B. für Wellen und Bolzen."],
+[2,"T","Warum wird ein gehärtetes Teil angelassen?",["Um Sprödigkeit und Spannungen zu verringern","Um es noch härter zu machen","Um es zu verzinken","Um es zu reinigen"],"Nach dem Abschrecken ist das Gefüge sehr hart, aber spröde; das Anlassen macht es zäher."],
+[1,"T","Was braucht unlegierter Stahl zum Rosten?",["Wasser (Feuchtigkeit) und Sauerstoff","Nur Wärme","Nur Kälte","Nur Licht"],"Fehlt Wasser oder Sauerstoff, korrodiert unlegierter Stahl kaum."],
+[2,"T","Warum schützt eine Verzinkung Stahl auch dann noch, wenn die Zinkschicht verletzt ist?",["Zink ist unedler als Eisen und korrodiert zuerst (kathodischer Schutz)","Zink ist edler als Eisen","Zink ist magnetisch","Zink ist ein Kunststoff"],"Nach demselben Prinzip schützen Opferanoden z. B. Behälter und Rohrleitungen."],
+[2,"T","Was passiert bei Kontaktkorrosion?",["Berühren sich zwei verschiedene Metalle in Gegenwart eines Elektrolyten, korrodiert das unedlere","Beide Metalle verschmelzen","Das edlere Metall löst sich auf","Es passiert nie etwas"],"Beispiel: Aluminiumblech mit Edelstahlschrauben im Freien – das Aluminium korrodiert."],
+[1,"T","Welche Kunststoffgruppe lässt sich durch Erwärmen erneut verformen und schweißen?",["Thermoplaste","Duroplaste","Elastomere","Keramiken"],"Thermoplaste wie PE, PP oder PVC haben unvernetzte Molekülketten; Duroplaste sind engmaschig vernetzt."],
+[1,"T","Zu welcher Werkstoffgruppe gehört die Gummiauflage eines Fördergurts?",["Elastomere","Duroplaste","Thermoplaste","Nichteisenmetalle"],"Elastomere sind weitmaschig vernetzt und gummielastisch."],
+[2,"T","Wie können Fördergurte endlos verbunden werden?",["Durch Heiß- oder Kaltvulkanisation oder mit mechanischen Verbindern","Nur durch MAG-Schweißen","Durch Nageln","Durch Lackieren"],"Die Heißvulkanisation liefert die haltbarste Verbindung; mechanische Verbinder sind schnell montiert."],
+[2,"T","Was wird bei der Härteprüfung nach Vickers gemessen?",["Die Diagonalen des Eindrucks einer Diamantpyramide","Die Eindringtiefe einer Stahlkugel unter Wasser","Die Bruchdehnung","Die elektrische Leitfähigkeit"],"Brinell nutzt eine Kugel (Eindruckdurchmesser), Rockwell C einen Diamantkegel (Eindringtiefe)."],
+[2,"T","Welche Kennwerte liefert der Zugversuch?",["Streckgrenze, Zugfestigkeit und Bruchdehnung","Härte und Farbe","Dichte und Schmelzpunkt","Korngröße und Feuchte"],"Die Werte werden aus dem Spannungs-Dehnungs-Diagramm abgelesen."],
+[1,"T","Welche Dichte hat Stahl ungefähr?",["7,85 g/cm³","2,7 g/cm³","1,0 g/cm³","11,3 g/cm³"],"Aluminium etwa 2,7, Kupfer etwa 8,9 und Blei etwa 11,3 g/cm³."],
+[1,"T","Ab welcher Arbeitstemperatur spricht man von Hartlöten?",["Über 450 °C","Über 100 °C","Über 1500 °C","Unter 0 °C"],"Weichlöten liegt unter 450 °C. Beim Löten wird – anders als beim Schweißen – der Grundwerkstoff nicht geschmolzen."],
+[1,"T","Wozu dient das Körnen vor dem Bohren?",["Damit der Bohrer an der richtigen Stelle ansetzt und nicht verläuft","Um das Werkstück zu härten","Um das Werkstück zu messen","Zum Entgraten"],"Erst anreißen, dann körnen, dann bohren."],
+[1,"T","Welche Fügeverbindung ist stoffschlüssig?",["Schweißen","Schrauben","Passfeder","Bolzen"],"Stoffschluss: Schweißen, Löten, Kleben. Formschluss: Passfeder, Bolzen. Kraftschluss: Pressverband, Schraubenreibung."],
+[1,"T","Welche Aufgaben hat ein Schmierstoff?",["Reibung und Verschleiß verringern, kühlen und vor Korrosion schützen","Die Reibung erhöhen","Das Lager festkleben","Die Maschine einfärben"],"Öl schmiert und kühlt gut; Fett dichtet zusätzlich ab und bleibt an Ort und Stelle."],
+[2,"T","Welche Eigenschaft eines Schmieröls beschreibt die Viskosität?",["Die Zähflüssigkeit","Die Farbe","Den Flammpunkt","Den Säuregehalt"],"Die Viskosität sinkt mit steigender Temperatur; Herstellerangaben (z. B. ISO VG) beachten."],
+[2,"T","Was bedeutet EN-GJL-250?",["Gusseisen mit Lamellengraphit, Mindestzugfestigkeit 250 N/mm²","Baustahl mit 250 N/mm² Streckgrenze","Eine Aluminiumlegierung","Ein Kunststoff"],"EN-GJS wäre Gusseisen mit Kugelgraphit, das deutlich zäher ist."],
+[1,"T","Was ist beim Feilen zu beachten?",["Druck nur beim Vorstoß, Werkstück fest und möglichst niedrig einspannen","Druck nur beim Zurückziehen","Feile ohne Heft benutzen","Werkstück frei in der Hand halten"],"Eine Feile ohne Heft kann schwere Handverletzungen verursachen."]
+];
+
+Q.machine=[
+[1,"T","Welches Wälzlager nimmt große Radialkräfte auf und gleicht Wellendurchbiegung bzw. Fluchtfehler aus?",["Pendelrollenlager","Zylinderrollenlager","Nadellager","Axial-Rillenkugellager"],"Pendelrollenlager sind typisch für Brecher, Siebmaschinen und Trommeln."],
+[1,"A","Was bedeutet die Lagerbezeichnung 6205?",["Rillenkugellager mit 25 mm Bohrung","Kegelrollenlager mit 62 mm Außendurchmesser","Nadellager mit 5 mm Bohrung","Gleitlager aus Bronze"],"Bei Bohrungskennzahlen ab 04 gilt: Kennzahl × 5 = Bohrungsdurchmesser (05 × 5 = 25 mm)."],
+[2,"T","Warum lagert man eine Welle mit einem Fest- und einem Loslager?",["Damit Wärmedehnungen der Welle nicht zu Verspannungen führen","Damit die Welle axial frei wandern kann","Damit man Schmierstoff spart","Weil Festlager teurer sind"],"Das Festlager führt die Welle axial, das Loslager lässt Längenänderungen zu."],
+[1,"A","Was bedeutet die Festigkeitsklasse 8.8 auf einer Schraube?",["Zugfestigkeit 800 N/mm², Streckgrenze 640 N/mm²","Durchmesser 8,8 mm","8 Gewindegänge auf 8 mm","Anzugsmoment 88 Nm"],"Erste Zahl × 100 = Zugfestigkeit; erste Zahl × zweite Zahl × 10 = Streckgrenze."],
+[1,"T","Womit werden Schrauben mit einem vorgeschriebenen Anzugsmoment angezogen?",["Mit einem Drehmomentschlüssel","Mit dem Hammer","Mit einer Rohrzange","Nach Gefühl"],"Zu locker: Die Schraube kann sich lösen. Zu fest: Überdehnung oder Abriss."],
+[2,"T","Welche Schraubensicherung ist eine reine Verliersicherung?",["Kronenmutter mit Splint","Flüssige Schraubensicherung (Klebstoff)","Sperrkantscheibe","Hohe Vorspannkraft"],"Eine Verliersicherung verhindert das völlige Abfallen der Mutter, aber nicht das Lockern."],
+[1,"T","Wie überträgt eine Passfeder das Drehmoment zwischen Welle und Nabe?",["Formschlüssig","Stoffschlüssig","Nur durch Reibung","Magnetisch"],"Die Passfeder sitzt in Nuten von Welle und Nabe."],
+[2,"T","Welche Kupplung gleicht kleine Wellenversätze aus und dämpft Drehmomentstöße?",["Elastische Klauenkupplung mit Elastomerstern","Starre Scheibenkupplung","Schalenkupplung","Keine Kupplung kann das"],"Starre Kupplungen erfordern exakt ausgerichtete Wellen."],
+[2,"T","Wozu dient eine hydrodynamische Kupplung (Turbokupplung) z. B. an großen Gurtförderern?",["Für sanftes Anfahren unter Last und als Überlastschutz","Zum Umkehren der Drehrichtung","Zum Messen der Drehzahl","Als Bremse im Stillstand"],"Das Drehmoment wird über Öl übertragen; der Motor kann fast lastfrei hochlaufen."],
+[1,"T","Wie berechnet man die Übersetzung eines Zahnradgetriebes?",["i = n₁ / n₂ = z₂ / z₁","i = z₁ · z₂","i = n₁ · n₂","i = z₁ / z₂ · n₂"],"Bei i > 1 wird ins Langsame übersetzt: Die Drehzahl sinkt, das Drehmoment steigt."],
+[2,"T","Welches Getriebe ermöglicht große Übersetzungen auf kleinem Raum und kann selbsthemmend sein?",["Schneckengetriebe","Einstufiges Stirnradgetriebe","Keilriementrieb","Kettentrieb"],"Wegen der hohen Gleitreibung ist sein Wirkungsgrad relativ niedrig."],
+[2,"T","Welchen Vorteil hat ein Zahnriemen gegenüber einem Keilriemen?",["Er überträgt formschlüssig und damit schlupffrei","Er rutscht bei Überlast durch","Er braucht keine Riemenscheibe","Er ist immer billiger"],"Keilriemen übertragen kraftschlüssig und haben etwas Schlupf."],
+[2,"T","Was ist Kavitation an einer Kreiselpumpe?",["Bildung und Zusammenfallen von Dampfblasen bei zu niedrigem Druck am Pumpeneintritt","Zu hoher Druck auf der Druckseite","Luft im Getriebeöl","Ein verstopfter Filter"],"Die implodierenden Blasen erzeugen Lärm und zerstören Laufrad und Gehäuse."],
+[2,"T","Warum muss eine Kreiselpumpe vor dem Anfahren meist mit Flüssigkeit gefüllt sein?",["Weil sie in der Regel nicht selbstansaugend ist","Weil sie sonst rückwärts läuft","Nur damit der Motor kühl bleibt","Weil sie Luft verdichtet"],"Trockenlauf schädigt außerdem die Gleitringdichtung."],
+[2,"T","Welche Pumpe eignet sich gut für dickflüssige Schlämme mit Feststoffanteil?",["Exzenterschneckenpumpe","Kreiselpumpe mit Laufrad für Klarwasser","Vakuumpumpe","Zahnradpumpe für Hydrauliköl"],"Sie fördert gleichmäßig und schonend auch zähe, abrasive Medien."],
+[2,"T","Warum muss das Kondensat in einer Druckluftanlage regelmäßig abgelassen werden?",["Wasser lässt Leitungen und Pneumatikbauteile korrodieren","Es erhöht den Druck","Es ist nur Schmieröl","Es kühlt die Anlage"],"Kältetrockner und automatische Kondensatableiter halten die Druckluft trocken."],
+[1,"T","Welche Bauteile gehören zu einem Gurtbandförderer?",["Antriebstrommel, Umlenktrommel, Tragrollen, Spannstation und Gurt","Kolben, Pleuel und Kurbelwelle","Mahlkörper und Panzerplatten","Düse, Zyklon und Schleuse"],"Die Spannstation hält die Gurtspannung, damit der Gurt auf der Antriebstrommel nicht durchrutscht."],
+[2,"T","Wie korrigiert man einen schieflaufenden Fördergurt?",["Tragrollen bzw. Trommeln ausrichten sowie Gurtverbindung und mittige Beladung prüfen","Den Gurt nachfetten","Die Geschwindigkeit erhöhen","Den Schieflaufschalter überbrücken"],"Schieflauf beschädigt Gurtkanten und Stahlbau; der Schieflaufschalter schaltet die Anlage ab."],
+[2,"T","Wozu dient eine Rücklaufsperre am Becherwerk oder Steigförderer?",["Sie verhindert, dass die beladene Anlage nach dem Abschalten rückwärts läuft","Sie verhindert zu hohe Geschwindigkeit","Sie ist die Notbremse für Personen","Sie misst die Fördermenge"],"Ohne Rücklaufsperre könnte das Fördergut den Gurt zurückziehen und den Fuß verstopfen."],
+[2,"T","Was überwacht ein Schlupf- bzw. Drehzahlwächter an einem Förderer?",["Ob Trommel bzw. Gurt tatsächlich mit Solldrehzahl laufen","Die Temperatur der Lager","Die Gurtbreite","Die Materialfeuchte"],"Bei Gurtriss oder Durchrutschen schaltet die Anlage ab und stoppt die vorgeschalteten Förderer."],
+[1,"T","Was gehört nach DIN 31051 zur Wartung?",["Maßnahmen, die den Abbau des Abnutzungsvorrats verzögern, z. B. Schmieren, Reinigen, Nachstellen","Feststellen des Ist-Zustands","Austausch eines defekten Lagers","Umbau zur Leistungssteigerung"],"Instandhaltung = Wartung + Inspektion + Instandsetzung + Verbesserung."],
+[1,"T","Was versteht man unter Inspektion nach DIN 31051?",["Feststellen und Beurteilen des Ist-Zustands","Reparieren einer Maschine","Schmieren nach Plan","Einkauf von Ersatzteilen"],"Beispiele: Sichtprüfung, Schwingungsmessung, Thermografie, Ölanalyse."],
+[2,"T","Was kennzeichnet die zustandsorientierte Instandhaltung?",["Teile werden getauscht, wenn Messwerte (z. B. Schwingungen) auf Verschleiß hinweisen","Teile werden nach festen Zeitintervallen getauscht","Repariert wird erst nach dem Ausfall","Es wird nie repariert"],"So nutzt man Teile möglichst lange und vermeidet trotzdem Ausfälle."],
+[2,"T","Mit welchem Verfahren erkennt man Lagerschäden an rotierenden Maschinen früh?",["Schwingungsmessung bzw. Schwingungsanalyse","Messung der Farbe","Messung der Luftfeuchte","Messung der Raumhöhe"],"Beschädigte Wälzkörper und Laufbahnen erzeugen typische Frequenzen im Schwingungsspektrum."],
+[2,"T","Was kann passieren, wenn ein Wälzlager überschmiert wird?",["Es erwärmt sich stark, das Fett altert schneller und Dichtungen können beschädigt werden","Es läuft leiser und länger","Nichts, mehr Fett ist immer besser","Es wird magnetisch"],"Schmiermenge und Intervall laut Schmierplan einhalten."],
+[1,"T","Welcher Takt folgt beim Viertakt-Dieselmotor auf das Verdichten?",["Arbeiten (Verbrennen)","Ansaugen","Ausstoßen","Zünden mit Zündkerze"],"Ansaugen – Verdichten – Arbeiten – Ausstoßen. Der Diesel zündet durch die Verdichtungswärme selbst."],
+[2,"T","Wie unterscheiden sich Strömungs- und Verdrängermaschinen?",["Strömungsmaschinen (z. B. Kreiselpumpe) übertragen Energie über die Strömung, Verdrängermaschinen (z. B. Kolbenpumpe) über abgeschlossene Arbeitsräume","Strömungsmaschinen arbeiten nur mit Luft","Verdrängermaschinen haben keine bewegten Teile","Es gibt keinen Unterschied"],"Verdrängerpumpen erzeugen hohe Drücke und brauchen ein Druckbegrenzungsventil."],
+[1,"T","Wie berechnet man den Wirkungsgrad einer Maschine?",["η = abgegebene Leistung / zugeführte Leistung","η = zugeführte / abgegebene Leistung","η = Leistung · Zeit","η = Kraft · Weg"],"Der Wirkungsgrad ist immer kleiner als 1 (100 %), weil Verluste – meist als Wärme – entstehen."],
+[1,"T","Welche Energieform hat ein angehobener, gefüllter Becher eines Becherwerks?",["Potenzielle Energie (Lageenergie)","Kinetische Energie","Elektrische Energie","Chemische Energie"],"Epot = m · g · h. Bewegte Massen haben kinetische Energie: Ekin = ½ · m · v²."],
+[2,"T","Welche Aufgabe haben Panzerplatten in einer Kugelmühle?",["Sie schützen den Mühlenmantel vor Verschleiß und heben die Mahlkörper an","Sie kühlen das Mahlgut","Sie dienen als Sieb","Sie dämpfen nur den Lärm"],"Hubplatten bestimmen die Bewegung der Mahlkörper; Zwischenwände trennen die Mahlkammern."],
+[3,"T","Wie sind Drehrohröfen gelagert und angetrieben?",["Auf Laufringen und Laufrollen, angetrieben über einen Zahnkranz","Auf Wälzlagern in der Mitte","Auf einem Gurtförderer","Über Hydraulikzylinder"],"Die Laufrollen werden so eingestellt, dass der Ofen axial leicht pendelt und gleichmäßig verschleißt.","bs"],
+[3,"T","Warum dreht sich die Trommel eines Fahrmischers während der Fahrt langsam?",["Damit sich der Beton nicht entmischt und nicht vorzeitig ansteift","Damit der Lkw schneller fährt","Um den Beton zu kühlen","Um Wasser zu verdampfen"],"Zum Entladen dreht die Trommel in Gegenrichtung; die Mischwendel fördert den Beton zur Öffnung.","tb"],
+[3,"T","Was sind Mehretagentrockner in der Gipsplattenproduktion?",["Trockner, in denen die Platten gleichzeitig auf mehreren Rollenebenen durchlaufen","Trockner für Gips im Steinbruch","Mehrstöckige Lagerhallen","Silos mit Etagen"],"So erreicht man bei begrenzter Hallenlänge die nötige Trocknungszeit.","gf"],
+[3,"T","Womit werden Kalksandstein-Rohlinge geformt?",["Mit hydraulischen Pressen und hohem Pressdruck","Mit Kugelmühlen","Mit Schneckenpressen für Ton","Mit Bandpressen für Papier"],"Die Rohlinge müssen standfest genug sein, um auf Härtewagen gestapelt und in den Autoklaven gefahren zu werden.","kp"],
+[3,"T","Welche Bauteile hat ein Autoklav u. a.?",["Druckbehälter mit Schnellverschlussdeckel, Sicherheitsventil und Kondensatableitung","Mahlkörper und Sichter","Brechbacken","Tragrollen und Gurt"],"Autoklaven sind überwachungsbedürftige Anlagen; der Deckel darf nur drucklos geöffnet werden.","kp"],
+[3,"T","Was ist bei der Wartung einer Steinformmaschine besonders wichtig?",["Verschleiß von Form und Stempel sowie Rüttler und Hydraulik prüfen – vorher Maschine sicher stillsetzen","Nur die Lackierung prüfen","Nichts, sie ist wartungsfrei","Nur den Füllstand im Silo prüfen"],"Verschlissene Formen führen zu Maßabweichungen und Kantenschäden an den Steinen.","vb"],
+[3,"T","Welche Aufgabe hat der Brenner einer Asphalt-Trockentrommel, und was ist zu überwachen?",["Er erhitzt das Gestein; überwacht werden Gesteinstemperatur, Flammenbild und Abgastemperatur","Er schmilzt das Bitumen im Tank","Er trocknet nur den Füller","Er kühlt das Mischgut"],"Zu heißes Gestein lässt das Bitumen verhärten (altern), zu kaltes führt zu schlechter Umhüllung.","as"]
+];
+
+Q.control=[
+[1,"T","Was unterscheidet eine Regelung von einer Steuerung?",["Bei der Regelung wird der Istwert ständig gemessen und mit dem Sollwert verglichen (geschlossener Wirkungskreis)","Die Steuerung hat immer eine Rückführung","Die Regelung kommt ohne Sensor aus","Es gibt keinen Unterschied"],"Steuerung = offene Steuerkette; Regelung = geschlossener Regelkreis."],
+[2,"T","Wie heißt die Größe, die im Regelkreis den gewünschten Wert vorgibt?",["Führungsgröße w (Sollwert)","Regelgröße x","Stellgröße y","Störgröße z"],"Regeldifferenz e = w − x; der Regler bildet daraus die Stellgröße y."],
+[2,"T","Was ist im Füllstandsregelkreis eines Wasserbehälters eine Störgröße?",["Eine schwankende Wasserentnahme","Der Füllstands-Sollwert","Die Ventilstellung","Der Füllstandsmesswert"],"Störgrößen wirken von außen auf die Regelstrecke und verändern die Regelgröße."],
+[2,"T","Welchen Nachteil hat ein reiner P-Regler?",["Es bleibt eine bleibende Regelabweichung","Er reagiert gar nicht","Er schwingt immer","Er braucht keinen Sensor"],"Ein I-Anteil (PI- oder PID-Regler) beseitigt die bleibende Regelabweichung."],
+[1,"T","Wann liefert eine UND-Verknüpfung am Ausgang ein 1-Signal?",["Nur wenn alle Eingänge 1 sind","Wenn mindestens ein Eingang 1 ist","Wenn alle Eingänge 0 sind","Immer"],"Typisches Beispiel: die Zweihandbedienung einer Presse."],
+[1,"T","Was macht eine NICHT-Verknüpfung (Negation)?",["Sie kehrt das Eingangssignal um","Sie verdoppelt das Signal","Sie speichert das Signal","Sie verzögert das Signal"],"Aus 1 wird 0 und aus 0 wird 1."],
+[1,"T","Wann ist der Ausgang einer ODER-Verknüpfung 0?",["Nur wenn alle Eingänge 0 sind","Wenn ein Eingang 1 ist","Wenn alle Eingänge 1 sind","Nie"],"Beispiel: Eine Lampe soll von zwei Stellen aus eingeschaltet werden können."],
+[2,"T","Warum wird ein Not-Halt- oder AUS-Taster als Öffner angeschlossen?",["Damit auch ein Drahtbruch zum sicheren Abschalten führt (Drahtbruchsicherheit)","Weil Öffner billiger sind","Damit er leichter zu drücken ist","Damit die Lampe leuchtet"],"Mit einem Schließer würde ein unterbrochenes Kabel das Abschalten unbemerkt verhindern."],
+[2,"T","Wie muss ein Not-Halt-Befehlsgerät gestaltet sein?",["Roter Pilztaster auf gelbem Grund, der beim Betätigen verrastet","Grüner Taster, der selbst zurückspringt","Schwarzer Kippschalter","Blauer Taster mit Schlüssel"],"Nach dem Entriegeln darf die Anlage nicht von selbst anlaufen – es braucht einen neuen Startbefehl."],
+[2,"T","Was bewirkt die Selbsthaltung in einer Schützschaltung?",["Ein Hilfskontakt des Schützes überbrückt den Ein-Taster, sodass das Schütz nach dem Loslassen angezogen bleibt","Das Schütz hält sich mechanisch fest","Der Motor dreht sich selbst","Die Sicherung hält den Strom"],"Der AUS-Taster (Öffner) unterbricht die Selbsthaltung."],
+[2,"T","Wie arbeitet eine SPS ihr Programm ab?",["Zyklisch: Eingänge lesen, Programm bearbeiten, Ausgänge schreiben","Nur einmal beim Einschalten","Zufällig","Nur bei einer Störung"],"Das EVA-Prinzip (Eingabe – Verarbeitung – Ausgabe) wiederholt sich ständig im Takt der Zykluszeit."],
+[2,"T","Welche Programmiersprache nach IEC 61131-3 ähnelt einem Stromlaufplan?",["Kontaktplan (KOP)","Funktionsbausteinsprache (FUP)","Strukturierter Text (ST)","Anweisungsliste (AWL)"],"FUP verwendet Logiksymbole, ST ähnelt einer Hochsprache."],
+[2,"T","Was ist ein Merker in einer SPS?",["Ein interner Speicher für Zwischenergebnisse","Ein Eingang für Taster","Ein Ausgang für Motoren","Ein Kabel"],"Merker werden wie Ausgänge beschrieben, schalten aber nichts nach außen."],
+[2,"T","Was macht ein Zeitglied mit Einschaltverzögerung (TON)?",["Der Ausgang wird erst nach Ablauf der eingestellten Zeit 1, solange der Eingang 1 bleibt","Der Ausgang bleibt nach dem Abschalten noch eine Zeit lang 1","Der Ausgang blinkt","Der Ausgang zählt Impulse"],"Beispiel: Anlaufwarnung mit Hupe, bevor ein Förderband startet."],
+[2,"T","Warum werden Förderanlagen gegen den Materialfluss gestartet und mit dem Materialfluss gestoppt?",["Damit kein Förderer auf einen stehenden Förderer abwirft und sich Material staut","Weil es Strom spart","Weil die Motoren sonst rückwärts laufen","Aus optischen Gründen"],"Gestartet wird vom letzten zum ersten Förderer; beim Abschalten erst die Aufgabe stoppen und die Förderer leerlaufen lassen."],
+[1,"T","Welcher Näherungsschalter erkennt nur metallische Gegenstände berührungslos?",["Induktiver Näherungsschalter","Kapazitiver Näherungsschalter","Lichttaster","Ultraschallsensor"],"Kapazitive Sensoren erkennen auch Kunststoff, Holz oder Schüttgut – z. B. für Füllstandsmeldungen."],
+[2,"T","Womit wird der Füllstand großer Silos häufig berührungslos gemessen?",["Mit Radar- oder Ultraschallsensoren","Mit einem induktiven Näherungsschalter","Mit einem Thermoelement","Mit einem Drehmomentschlüssel"],"Radar ist weitgehend unempfindlich gegen Staub, Temperatur und Druck."],
+[2,"T","Welcher Temperatursensor eignet sich für sehr hohe Temperaturen, z. B. am Ofeneinlauf?",["Thermoelement","Pt100","Bimetallthermometer","Flüssigkeitsthermometer"],"Ein Pt100 (100 Ω bei 0 °C) ist sehr genau, aber nur bis zu mittleren Temperaturen geeignet; Pyrometer messen berührungslos, z. B. den Ofenmantel."],
+[2,"T","Welchen Vorteil hat ein Analogsignal 4–20 mA gegenüber 0–20 mA?",["Ein Drahtbruch (0 mA) lässt sich vom Messwert null (4 mA) unterscheiden","Es ist bei Hitze genauer","Es braucht keine Leitung","Es ist digital"],"Man spricht vom Live-Zero."],
+[2,"T","Welches Messprinzip nutzt ein magnetisch-induktiver Durchflussmesser (MID)?",["Die Spannung, die in einer leitfähigen Flüssigkeit im Magnetfeld induziert wird","Die Dichte von Luft","Die Farbe der Flüssigkeit","Radioaktivität"],"MIDs funktionieren nur mit elektrisch leitfähigen Flüssigkeiten wie Wasser oder Schlämmen."],
+[1,"T","Wie lautet das ohmsche Gesetz?",["U = R · I","P = U · I","W = F · s","p = F / A"],"Spannung = Widerstand × Strom; Einheiten: Volt, Ohm, Ampere."],
+[1,"T","Was gilt in einer Reihenschaltung von Widerständen?",["Der Strom ist überall gleich, die Teilspannungen addieren sich","Die Spannung ist überall gleich","Die Ströme addieren sich","Der Gesamtwiderstand ist kleiner als der kleinste Einzelwiderstand"],"In der Parallelschaltung ist die Spannung gleich und die Ströme addieren sich."],
+[1,"T","Wie wird ein Strommessgerät angeschlossen?",["In Reihe zum Verbraucher","Parallel zum Verbraucher","Zwischen Schutzleiter und Erde","Gar nicht, man schätzt"],"Spannungsmessgeräte werden parallel angeschlossen."],
+[1,"T","Welche Farbe hat der Schutzleiter (PE)?",["Grün-gelb","Blau","Braun","Schwarz"],"Neutralleiter: blau; Außenleiter: braun, schwarz, grau."],
+[1,"T","Welche Spannung liegt im Niederspannungsnetz zwischen zwei Außenleitern an?",["400 V","230 V","110 V","24 V"],"Zwischen Außenleiter und Neutralleiter liegen 230 V bei 50 Hz."],
+[1,"T","Wovor schützt eine Fehlerstrom-Schutzeinrichtung (RCD) mit 30 mA in erster Linie?",["Vor gefährlichen Körperströmen bei Isolationsfehlern (Personenschutz)","Vor Überlast der Leitung","Vor Blitzeinschlag","Vor Spannungsschwankungen"],"Der RCD vergleicht hin- und zurückfließenden Strom; fehlt Strom, fließt er woanders ab – z. B. durch einen Menschen."],
+[1,"T","Wofür ist ein Leitungsschutzschalter (LS-Schalter) vorgesehen?",["Leitungen vor Überlast und Kurzschluss zu schützen","Personen vor Körperströmen zu schützen","Motoren vor Phasenausfall zu schützen","Die Spannung zu messen"],"Ein Motorschutzschalter kombiniert Überlastauslöser (thermisch) und Kurzschlussauslöser (magnetisch) für Motoren."],
+[2,"T","Was bedeutet Schutzklasse II bei einem elektrischen Gerät?",["Schutzisolierung – Symbol: zwei ineinanderliegende Quadrate","Gerät mit Schutzleiteranschluss","Betrieb mit Schutzkleinspannung","Explosionsschutz"],"Schutzklasse I: Schutzleiter; Schutzklasse III: Schutzkleinspannung, z. B. Handleuchten in engen Behältern."],
+[2,"T","Was bedeutet die Schutzart IP65?",["Staubdicht und geschützt gegen Strahlwasser","Spritzwassergeschützt, nicht staubdicht","Wasserdicht bis 65 m","65 Volt Schutzspannung"],"Erste Ziffer: Schutz gegen Fremdkörper/Staub (6 = staubdicht); zweite Ziffer: Wasser (5 = Strahlwasser)."],
+[2,"T","Wie ändert man die Drehrichtung eines Drehstrom-Asynchronmotors?",["Zwei Außenleiter vertauschen","Neutralleiter und Schutzleiter tauschen","Die Spannung halbieren","Den Motor umgekehrt einbauen"],"In Steuerungen geschieht das mit einer Wendeschützschaltung mit gegenseitiger Verriegelung."],
+[2,"T","Wozu dient der Stern-Dreieck-Anlauf?",["Um den hohen Anlaufstrom großer Motoren zu verringern","Um die Drehzahl zu verdoppeln","Um die Drehrichtung zu ändern","Um den Motor zu bremsen"],"In Sternschaltung liegen an jeder Wicklung nur 230 V statt 400 V; der Anlaufstrom sinkt auf etwa ein Drittel."],
+[2,"T","Womit lässt sich die Drehzahl eines Drehstrommotors stufenlos verstellen?",["Mit einem Frequenzumrichter","Mit einem Leitungsschutzschalter","Mit einer Fehlerstrom-Schutzeinrichtung","Mit einem Stern-Dreieck-Schalter"],"Die Drehzahl hängt von der Frequenz und der Polpaarzahl ab: n = f · 60 / p."],
+[2,"T","Was ist ein Schütz?",["Ein elektromagnetisch betätigter Schalter, mit dem ein kleiner Steuerstrom große Lasten schaltet","Eine Schmelzsicherung","Ein Messgerät","Ein Motor"],"Die Spule liegt im Steuerstromkreis, die Hauptkontakte im Laststromkreis."],
+[2,"T","Was bezeichnet ein 5/2-Wegeventil?",["Ein Ventil mit 5 Anschlüssen und 2 Schaltstellungen","Ein Ventil für 5 bar und 2 Liter","Ein Ventil für 5 Zylinder","Ein Ventil mit 2 Anschlüssen und 5 Stellungen"],"Typisch zur Ansteuerung doppeltwirkender Zylinder; einfachwirkende Zylinder brauchen ein 3/2-Wegeventil."],
+[2,"T","Welche Anschlussnummer hat der Druckluftanschluss an einem Pneumatikventil?",["1","2","3","14"],"2 und 4 sind Arbeitsanschlüsse, 3 und 5 Entlüftungen, 12 und 14 Steueranschlüsse."],
+[2,"T","Wie stellt man die Ausfahrgeschwindigkeit eines doppeltwirkenden Pneumatikzylinders meist ruckfrei ein?",["Mit einem Drosselrückschlagventil in der Abluft","Mit einem Druckbegrenzungsventil in der Zuluft","Durch einen kleineren Zylinder","Mit einem Wechselventil"],"Die Abluftdrosselung spannt den Kolben zwischen zwei Luftpolstern ein – er läuft gleichmäßig."],
+[2,"T","Welches Pneumatikventil wirkt wie eine UND-Verknüpfung?",["Zweidruckventil","Wechselventil","Schnellentlüftungsventil","Drosselventil"],"Das Wechselventil wirkt als ODER-Glied."],
+[1,"T","Woraus besteht eine Pneumatik-Wartungseinheit?",["Filter mit Wasserabscheider, Druckregelventil mit Manometer und ggf. Öler","Kompressor und Zylinder","Pumpe und Tank","Ventil und Schlauch"],"Sie bereitet die Druckluft am Eingang einer Steuerung auf."],
+[2,"T","Welches Prinzip nutzt die Hydraulik?",["Der Druck in einer eingeschlossenen Flüssigkeit breitet sich nach allen Seiten gleich aus (Pascal)","Die Verdichtbarkeit von Luft","Nur die Schwerkraft","Magnetismus"],"Kraft = Druck × Fläche: Kleine Kräfte am kleinen Kolben erzeugen große Kräfte am großen Kolben."],
+[2,"T","Welche Aufgabe hat das Druckbegrenzungsventil in einem Hydrauliksystem?",["Es begrenzt den Systemdruck und schützt die Anlage vor Überlast","Es erhöht den Druck","Es regelt die Öltemperatur","Es filtert das Öl"],"Bei jeder Verdrängerpumpe ist es zwingend erforderlich."],
+[1,"A","Wie lautet die Dualzahl für die Dezimalzahl 13?",["1101","1011","1110","1001"],"13 = 8 + 4 + 1 → 1·8 + 1·4 + 0·2 + 1·1."],
+[1,"A","Wie viele Bit hat ein Byte?",["8","4","16","10"],"Mit 8 Bit lassen sich 256 Werte (0–255) darstellen."],
+[1,"A","Wie heißt die grafische Darstellung eines Programmablaufs mit Symbolen wie Rechteck (Anweisung) und Raute (Verzweigung)?",["Programmablaufplan (PAP)","Stromlaufplan","Stückliste","Explosionszeichnung"],"Eine Alternative ist das Struktogramm nach Nassi-Shneiderman."],
+[2,"T","Welche Aufgaben hat ein Prozessleitsystem im Leitstand?",["Anlagen zentral bedienen, Prozesswerte visualisieren, Störungen melden und Daten archivieren","Nur die Kantine verwalten","Nur Lohnabrechnungen erstellen","Strom erzeugen"],"Störmeldungen werden quittiert und die Ursache gezielt beseitigt."],
+[2,"A","Was beschreibt GRAFCET bzw. eine Ablaufsteuerung?",["Schritte, Übergangsbedingungen (Transitionen) und Aktionen in festgelegter Reihenfolge","Nur die Verdrahtung","Die Kostenplanung","Die Gefährdungsbeurteilung"],"Ein Schritt wird erst aktiv, wenn der vorherige aktiv und die Transitionsbedingung erfüllt ist."],
+[3,"T","Was misst eine Dosierbandwaage, um den Förderstrom zu berechnen?",["Bandbelastung (kg/m) und Bandgeschwindigkeit (m/s)","Nur die Bandlänge","Die Motortemperatur","Die Gurtbreite"],"Förderstrom = Bandbelastung × Geschwindigkeit; der Regler passt die Geschwindigkeit an den Sollwert an."],
+[3,"T","Was ist bei einer Störmeldung im Leitstand richtig?",["Meldung lesen und bewerten, Anlage ggf. sicher abfahren und die Ursache vor Ort sicher ermitteln","Meldung einfach quittieren und weiterfahren","Sicherheitseinrichtungen überbrücken","Die Anlage sofort neu starten"],"Wiederholt quittierte Störungen ohne Ursachenbeseitigung sind gefährlich und teuer."],
+[3,"T","Wie hoch ist die Synchrondrehzahl eines 4-poligen Drehstrommotors (2 Polpaare) am 50-Hz-Netz?",["1500 1/min","3000 1/min","1000 1/min","750 1/min"],"n = f · 60 / p = 50 · 60 / 2 = 1500 1/min. Durch den Schlupf dreht der Asynchronmotor etwas langsamer."],
+[3,"T","Welche Regelung hält im Zementofen die Gastemperatur bzw. den Sauerstoffgehalt am Ofeneinlauf konstant?",["Die Regelung von Brennstoffmenge und Saugzug (Abgasventilator)","Die Regelung der Kantinenheizung","Die Regelung der Bandgeschwindigkeit im Steinbruch","Die Regelung des Lieferscheins"],"Zu wenig Sauerstoff führt zu CO-Bildung und Ansätzen, zu viel kostet Energie.","bs"]
+];
+Q.office=[
+[1,"A","Wo liegt nach Projektionsmethode 1 die Draufsicht?",["Unter der Vorderansicht","Über der Vorderansicht","Links neben der Vorderansicht","Rechts neben der Vorderansicht"],"Die Seitenansicht von links steht rechts neben der Vorderansicht."],
+[1,"A","Mit welcher Linienart werden sichtbare Kanten gezeichnet?",["Breite Volllinie","Schmale Strichlinie","Schmale Strichpunktlinie","Schmale Freihandlinie"],"Verdeckte Kanten: schmale Strichlinie. Mittellinien: schmale Strichpunktlinie."],
+[1,"A","Wofür verwendet man eine schmale Strichpunktlinie?",["Für Mittel- und Symmetrielinien","Für sichtbare Kanten","Für Maßlinien","Für Schraffuren"],"Breite Strichpunktlinien kennzeichnen z. B. den Schnittverlauf."],
+[1,"A","Was bedeutet der Maßstab 1 : 5?",["Das Bauteil ist auf der Zeichnung fünfmal kleiner dargestellt","Es ist fünfmal größer dargestellt","1 cm entspricht 5 m","Es werden 5 Bauteile gezeichnet"],"Die eingetragenen Maße geben trotzdem immer die wirkliche Größe an."],
+[1,"A","Was bedeutet das Zeichen ⌀ vor einer Maßzahl?",["Durchmesser","Radius","Quadrat","Kugel"],"R = Radius, □ = Quadrat, S⌀ bzw. SR = Kugel."],
+[1,"A","Unter welchem Winkel wird eine Schnittfläche in der Regel schraffiert?",["45°","90°","30°","0°"],"Aneinandergrenzende Teile erhalten eine andere Schraffurrichtung oder einen anderen Abstand."],
+[2,"A","Welche Angaben enthält eine Stückliste?",["Positionsnummer, Menge, Benennung, Werkstoff bzw. Norm","Nur den Preis","Nur das Datum","Die Lohnabrechnung"],"Die Positionsnummern verbinden Stückliste und Gesamtzeichnung."],
+[2,"A","Was gibt die Angabe Ra 3,2 auf einer Zeichnung an?",["Einen Mittenrauwert der Oberfläche von 3,2 µm","Einen Radius von 3,2 mm","Eine Rautiefe von 3,2 mm","Eine Toleranz von ±3,2 mm"],"Je kleiner Ra, desto glatter die Oberfläche."],
+[2,"A","Was gilt für Maße ohne eigene Toleranzangabe, wenn im Schriftfeld ISO 2768-m steht?",["Es gelten die Allgemeintoleranzen der Toleranzklasse mittel","Sie müssen exakt eingehalten werden","Sie sind beliebig","Sie gelten nur für Bohrungen"],"Die zulässigen Abmaße hängen vom Nennmaßbereich ab und stehen in Tabellen."],
+[1,"A","Welches Fließbild zeigt einen Prozess nur mit Rechtecken (Blöcken) und Pfeilen?",["Grundfließbild","Verfahrensfließbild","R&I-Fließbild","Stromlaufplan"],"Das Verfahrensfließbild zeigt Apparate und Maschinen als Symbole, das R&I-Fließbild zusätzlich Rohrleitungen und MSR- bzw. PLT-Stellen."],
+[2,"A","Was bedeutet die Kennzeichnung TIC in einem R&I-Fließbild?",["Temperatur anzeigen und regeln","Transportband in Betrieb","Takt-Impuls-Zähler","Trommel im Kreislauf"],"Erster Buchstabe = Messgröße (T, P, F, L …), folgende Buchstaben = Funktion (I anzeigen, C regeln, A Alarm …)."],
+[2,"A","Was gibt der Buchstabe L als Messgröße einer PLT-Stelle an?",["Füllstand (Level)","Länge","Leistung","Leitfähigkeit"],"F = Durchfluss, P = Druck, T = Temperatur."],
+[2,"A","Mit welchem Kennbuchstaben wird ein Leistungsschütz im Hauptstromkreis nach DIN EN 81346-2 gekennzeichnet?",["Q","M","S","F"],"M = Motor, S = Taster/Schalter, F = Schutzeinrichtung, K = Relais/Hilfsschütz, P = Meldeleuchte, B = Sensor."],
+[2,"A","Wie ist ein Pneumatikschaltplan aufgebaut?",["Energiefluss von unten nach oben: Versorgung, Signal-, Steuer- und Arbeitselemente","Von links nach rechts nach Größe","Ohne feste Ordnung","Wie ein Grundriss"],"Zylinder (Arbeitselemente) stehen oben, die Druckluftversorgung unten."],
+[2,"A","Welches Symbol kennzeichnet im Hydraulikschaltplan eine Pumpe?",["Kreis mit nach außen zeigendem Dreieck","Kreis mit nach innen zeigendem Dreieck","Rechteck mit Pfeil","Raute"],"Beim Hydromotor zeigt das Dreieck nach innen – die Energie fließt hinein."],
+[2,"A","Was enthält ein Arbeitsplan?",["Reihenfolge der Arbeitsschritte mit Werkzeugen, Hilfs- und Prüfmitteln sowie Zeiten","Nur die Teilenummer","Die Urlaubsplanung","Den Tarifvertrag"],"Er hilft, Arbeiten vollständig, sicher und wirtschaftlich auszuführen."],
+[2,"A","Was ist in einem Netzplan der kritische Weg?",["Die Folge von Vorgängen ohne Pufferzeit, die die Gesamtdauer bestimmt","Der kürzeste Weg","Ein Fußweg","Der Weg mit den meisten Vorgängen"],"Verzögert sich ein Vorgang auf dem kritischen Weg, verzögert sich das ganze Projekt – z. B. ein Ofenstillstand."],
+[1,"A","Wie werden Kanten in der Isometrie dargestellt?",["Unter 30° zur Waagerechten, in wahrer Länge","Unter 45°, in halber Länge","Senkrecht","Gar nicht"],"Bei der Dimetrie gelten 7° und 42°; die Tiefe wird auf die Hälfte verkürzt."],
+[2,"A","Wozu dient eine Abwicklung?",["Um ein Blechteil wie Trichter oder Schurre als ebenen Zuschnitt darzustellen","Um ein Kabel abzuwickeln","Um eine Schraube zu lösen","Um eine Zeichnung zu archivieren"],"So lassen sich Schurren und Trichter aus Blech zuschneiden."],
+[1,"A","Wie wird ein Außengewinde in der Seitenansicht gezeichnet?",["Außendurchmesser mit breiter, Kerndurchmesser mit schmaler Volllinie","Beide mit Strichlinien","Nur der Außendurchmesser","Mit Schraffur"],"In der Draufsicht wird der Kerndurchmesser als Dreiviertelkreis gezeichnet."],
+[2,"A","Was ist ein Stromlaufplan in aufgelöster Darstellung?",["Ein Schaltplan mit geraden, übersichtlichen Strompfaden, in dem die Bauteile nach Funktion verteilt sind","Ein Gebäudegrundriss","Eine Stückliste","Ein Lageplan"],"Zusammengehörige Teile, z. B. Spule und Kontakte eines Schützes, tragen dieselbe Kennzeichnung."],
+[1,"A","Welche Angaben stehen im Schriftfeld einer technischen Zeichnung?",["Benennung, Zeichnungsnummer, Maßstab, Datum und Ersteller","Die Bedienungsanleitung","Die Pausenzeiten","Der Lohn"],"Das Schriftfeld befindet sich unten rechts."],
+[2,"A","Wie heißt die Kennlinie, die bei einer Kreiselpumpe die Förderhöhe über dem Förderstrom zeigt?",["Pumpenkennlinie (Drosselkurve)","Sieblinie","Regelkarte","Stribeck-Kurve"],"Ihr Schnittpunkt mit der Anlagenkennlinie ergibt den Betriebspunkt."],
+[1,"A","Wo findet man verbindliche Hinweise zum sicheren Betrieb und zur Wartung einer Maschine?",["In der Betriebsanleitung des Herstellers","In einer Werbebroschüre","In einem Internetforum","Im Tarifvertrag"],"Ergänzend gibt es betriebliche Betriebsanweisungen."],
+[2,"A","Was bewirkt ein absoluter Zellbezug wie $A$1 in einer Tabellenkalkulation?",["Der Bezug bleibt beim Kopieren der Formel unverändert","Die Zelle ist gesperrt","Der Wert wird in Dollar umgerechnet","Die Zelle ist leer"],"Relative Bezüge wie A1 verschieben sich beim Kopieren."],
+[2,"A","Welche Diagrammart eignet sich für den zeitlichen Verlauf der Ofentemperatur?",["Liniendiagramm","Kreisdiagramm","Organigramm","Stückliste"],"Kreisdiagramme zeigen Anteile eines Ganzen, z. B. die Zusammensetzung des Rohmehls."],
+[3,"A","Was gehört zur Planung einer Instandsetzung während eines Anlagenstillstands?",["Arbeitsumfang, Ersatzteile, Personal, Werkzeuge, Freigaben und Zeitplan festlegen","Nur den Termin festlegen","Nichts, man fängt einfach an","Nur Kaffee bestellen"],"Gute Planung verkürzt den Stillstand und verhindert Unfälle."],
+[2,"A","Was zeigt ein Funktionsdiagramm (Weg-Schritt-Diagramm) einer Steuerung?",["Die Bewegungen der Arbeitselemente über die Schritte und die Signale, die sie auslösen","Die Lohnkosten","Die Sieblinie","Die Abmessungen der Halle"],"Daraus lässt sich die Steuerungslogik ableiten."],
+[1,"A","Wofür steht die Abkürzung EN bei Normen?",["Europäische Norm","Deutsche Norm","Internationale Norm","Elektrotechnische Norm"],"DIN = Deutsches Institut für Normung, ISO = international. DIN EN ISO heißt: international, in Europa und Deutschland übernommen."],
+[2,"A","Was gibt ein Verfahrensfließbild einer Brecheranlage zusätzlich zum Grundfließbild an?",["Die Maschinen und Apparate als Symbole mit Stoffströmen","Nur den Firmennamen","Die Arbeitszeiten","Die Stromkosten"],"Häufig werden auch Mengenströme (t/h) und Körnungen eingetragen."],
+[3,"A","Wozu dient eine Instandhaltungs-Software bzw. ein Instandhaltungsplan im Betrieb?",["Wartungs- und Inspektionsaufträge zu planen, Termine zu überwachen und Arbeiten zu dokumentieren","Nur Lieferscheine zu drucken","Die Rohmehlrezeptur zu berechnen","Die Kantine zu planen"],"Die Dokumentation zeigt Schwachstellen und hilft bei der Ersatzteilplanung."]
+];
+
+Q.safety=[
+[1,"T","Welche Form und Farbe haben Gebotszeichen?",["Rund, blau mit weißem Symbol","Dreieckig, gelb","Rund, rot durchgestrichen","Rechteckig, grün"],"Verbot: rund und rot; Warnung: gelbes Dreieck; Rettung: grünes Rechteck; Brandschutz: rotes Rechteck."],
+[1,"T","Was kennzeichnen grüne, rechteckige Sicherheitszeichen?",["Rettungswege und Erste Hilfe","Verbote","Warnungen","Brandschutzeinrichtungen"],"Feuerlöscher und Brandmelder sind dagegen rot gekennzeichnet."],
+[1,"T","Ab welchem Tages-Lärmexpositionspegel muss Gehörschutz getragen werden?",["Ab 85 dB(A)","Ab 60 dB(A)","Ab 100 dB(A)","Erst ab 120 dB(A)"],"Ab 80 dB(A) muss der Arbeitgeber Gehörschutz bereitstellen, ab 85 dB(A) ist das Tragen Pflicht."],
+[1,"T","Welche Krankheit kann langjähriges Einatmen von Quarzfeinstaub verursachen?",["Silikose (Staublunge)","Asbestose","Tinnitus","Rheuma"],"Alveolengängiger Quarzstaub gilt außerdem als krebserzeugend. Absaugen, Befeuchten und Atemschutz schützen."],
+[1,"T","Welche Gefahr geht von Zement auf feuchter Haut aus?",["Verätzungen durch die starke Alkalität und allergisches Kontaktekzem","Keine – Zement ist harmlos","Verbrennungen durch Hitze","Erfrierungen"],"Schutzhandschuhe (z. B. nitrilbeschichtet) tragen und den Hautschutzplan beachten. Chromatarmer Zement senkt das Allergierisiko."],
+[1,"T","Was ist zu tun, wenn Branntkalk ins Auge gelangt ist?",["Sofort lange mit viel Wasser oder Augenspüllösung spülen und einen Arzt aufsuchen","Das Auge reiben","Abwarten","Mit Öl auswaschen"],"Branntkalk wirkt im Auge stark ätzend – Sekunden entscheiden. Schutzbrille tragen!"],
+[1,"T","Wer muss die Gefährdungsbeurteilung für die Arbeitsplätze erstellen?",["Der Arbeitgeber","Der Betriebsrat allein","Die Berufsschule","Jeder Auszubildende für sich"],"Grundlage ist das Arbeitsschutzgesetz. Fachkraft für Arbeitssicherheit und Betriebsarzt unterstützen."],
+[2,"T","In welcher Reihenfolge sind Schutzmaßnahmen nach dem STOP-Prinzip zu wählen?",["Substitution – technisch – organisatorisch – persönlich","Persönlich – organisatorisch – technisch – Substitution","Organisatorisch zuerst, dann der Rest","Die Reihenfolge ist egal"],"Persönliche Schutzausrüstung ist das letzte Mittel, wenn andere Maßnahmen nicht ausreichen."],
+[1,"T","Wie oft müssen Jugendliche mindestens über Unfall- und Gesundheitsgefahren unterwiesen werden?",["Mindestens halbjährlich","Einmal in der Ausbildung","Alle zwei Jahre","Gar nicht"],"Erwachsene werden mindestens jährlich unterwiesen – und immer vor Beginn einer Tätigkeit und bei Veränderungen."],
+[1,"T","Ab welcher Dauer der Arbeitsunfähigkeit muss ein Arbeitsunfall der Berufsgenossenschaft gemeldet werden?",["Bei mehr als 3 Kalendertagen","Ab dem ersten Tag","Ab 6 Wochen","Nie, das macht die Krankenkasse"],"Kleine Verletzungen ohne Ausfall werden im Verbandbuch dokumentiert."],
+[1,"T","Welche Berufsgenossenschaft ist für die Baustoff-, Steine- und Erdenindustrie zuständig?",["BG RCI (Rohstoffe und chemische Industrie)","BG BAU","BG Verkehr","BG Holz und Metall"],"Die Berufsgenossenschaft ist Träger der gesetzlichen Unfallversicherung; die Beiträge zahlt allein der Arbeitgeber."],
+[1,"T","Gilt ein Unfall auf dem direkten Weg zur Arbeit als Arbeitsunfall?",["Ja, als Wegeunfall ist er gesetzlich unfallversichert","Nein, nie","Nur mit dem Firmenwagen","Nur bei Regen"],"Größere private Umwege unterbrechen den Versicherungsschutz."],
+[1,"T","Welche Notrufnummer gilt europaweit für Rettungsdienst und Feuerwehr?",["112","110","911","118"],"110 ist die Polizei. Beim Notruf: Wo? Was? Wie viele? Welche Verletzungen? Warten auf Rückfragen!"],
+[1,"T","Für welche Brände gilt die Brandklasse B?",["Brennbare Flüssigkeiten, z. B. Öl, Diesel, Lacke","Feste Stoffe wie Holz und Papier","Metalle","Speiseöle und -fette"],"A = feste Stoffe, B = Flüssigkeiten, C = Gase, D = Metalle, F = Speisefette."],
+[1,"T","Welches GHS-Piktogramm warnt auf Zement- und Kalkverpackungen vor schweren Augenschäden bzw. Ätzwirkung?",["GHS05 Ätzwirkung","GHS02 Flamme","GHS06 Totenkopf","GHS09 Umwelt"],"Je nach Produkt kommt GHS07 (Ausrufezeichen) für Reizwirkung hinzu. Details stehen im Sicherheitsdatenblatt."],
+[1,"T","Wie viele Abschnitte hat ein Sicherheitsdatenblatt?",["16","8","4","25"],"Es enthält u. a. Gefahren, Erste Hilfe, Brandbekämpfung, Lagerung, Schutzausrüstung und Entsorgung."],
+[1,"T","Was muss eine Betriebsanweisung für Gefahrstoffe enthalten?",["Gefahren, Schutzmaßnahmen, Verhalten im Gefahrfall, Erste Hilfe und Entsorgung – arbeitsplatzbezogen und verständlich","Nur den Lieferanten","Nur den Preis","Die Rezeptur des Betons"],"Sie wird vom Arbeitgeber erstellt und am Arbeitsplatz ausgehängt."],
+[2,"T","Was ist beim Befahren eines Silos zwingend erforderlich?",["Schriftliche Erlaubnis, abgeschaltete und gesicherte Fördereinrichtungen, Sicherungsposten und Auffanggurt mit Rettungsmöglichkeit","Nur eine Taschenlampe","Ein Kollege, der unten Pause macht","Nichts, wenn man vorsichtig ist"],"Schüttgut kann nachrutschen oder Brücken plötzlich einbrechen – Gefahr des Verschüttens und Erstickens."],
+[2,"T","Wie sichert man eine Anlage vor Instandhaltungsarbeiten gegen Wiedereinschalten?",["Hauptschalter ausschalten und mit persönlichem Schloss und Hinweisschild sichern","Den Taster mit Klebeband abkleben","Dem Leitstand kurz Bescheid sagen","Die Sicherung herausdrehen und liegen lassen"],"Jede Person, die an der Anlage arbeitet, hängt ihr eigenes Schloss an."],
+[2,"T","Wozu dient eine Reißleine entlang eines Gurtförderers?",["Zum Not-Halt von jeder Stelle des Förderers aus","Zum Spannen des Gurts","Zum Messen der Länge","Zum Absperren des Weges"],"Einzugsstellen an Trommeln und Tragrollen sind besonders gefährlich und müssen verkleidet sein."],
+[1,"T","Wo ist an Gurtförderern die Gefahr, eingezogen zu werden, am größten?",["An den Auflaufstellen zwischen Gurt und Trommeln bzw. Tragrollen","In der Mitte des Obertrums","Am Schaltschrank","An der Reißleine"],"Niemals an laufenden Förderern reinigen oder Material abstreifen!"],
+[2,"T","Welches Mindestalter gilt in der Regel für das selbstständige Führen von Radladern und Gabelstaplern im Betrieb?",["18 Jahre, dazu Ausbildung und schriftliche Beauftragung","14 Jahre","16 Jahre ohne Ausbildung","Es gibt kein Mindestalter"],"Für Ausbildungszwecke gibt es Ausnahmen unter Aufsicht."],
+[2,"T","Warum wird eine Kohlemahlanlage im Zementwerk häufig inertisiert, z. B. mit CO₂ oder N₂?",["Um Staubexplosionen und Brände durch Sauerstoffmangel zu verhindern","Um die Kohle zu kühlen","Um die Kohle schwerer zu machen","Damit die Mühle leiser läuft"],"Kohlenstaub-Luft-Gemische sind explosionsfähig; zusätzlich gibt es Explosionsklappen und explosionsgeschützte Geräte.","bs"],
+[1,"T","Was unterscheidet Emissionen von Immissionen?",["Emissionen sind der Ausstoß an der Quelle, Immissionen die Einwirkungen am Ort der Betroffenen","Beides ist dasselbe","Immissionen entstehen nur nachts","Emissionen sind nur Geräusche"],"Grundlage ist das Bundes-Immissionsschutzgesetz (BImSchG)."],
+[1,"T","Welche Stufe steht in der Abfallhierarchie des Kreislaufwirtschaftsgesetzes ganz oben?",["Vermeidung","Recycling","Energetische Verwertung","Beseitigung"],"Danach folgen Vorbereitung zur Wiederverwendung, Recycling, sonstige Verwertung und zuletzt die Beseitigung."],
+[2,"T","Woher stammt der größte Teil der CO₂-Emissionen bei der Zementklinkerherstellung?",["Aus der Entsäuerung des Kalksteins (rohstoffbedingt)","Aus den Lkw auf dem Werksgelände","Aus der Kantine","Aus dem Strom für das Labor"],"Etwa zwei Drittel sind rohstoffbedingt, rund ein Drittel brennstoffbedingt. Klinkerarme Zemente und CO₂-Abscheidung senken die Emissionen."],
+[1,"T","Wie lässt sich Staub im Werk vermindern?",["Einhausen, Absaugen mit Filtern, Befeuchten von Fahrwegen und Halden","Mehr Lkw-Verkehr","Fenster schließen und nichts tun","Förderbänder schneller laufen lassen"],"Gewebe- und Elektrofilter scheiden Staub aus der Abluft ab."],
+[1,"T","Was ist beim Umgang mit Ölen und Schmierstoffen zum Gewässerschutz zu beachten?",["Auffangwannen verwenden, Ölbindemittel bereithalten, Altöl getrennt entsorgen","Altöl in den Kanal gießen","Ölreste in den Kiessee kippen","Ölwechsel auf unbefestigtem Boden"],"Schon geringe Mengen Öl verunreinigen große Mengen Grundwasser."],
+[1,"T","Was steht in der Rettungskette ganz am Anfang?",["Sofortmaßnahmen und Absichern der Unfallstelle","Krankenhaus","Rettungsdienst","Wundversorgung"],"Danach folgen Notruf, weitere Erste Hilfe, Rettungsdienst und Krankenhaus."],
+[2,"T","In welchem Winkel muss eine Anlegeleiter aufgestellt werden?",["Mit einem Anlegewinkel von 65–75°","Senkrecht mit 90°","Flach unter 45°","Beliebig"],"Die Leiter muss mindestens 1 m über die Austrittsstelle hinausragen und gegen Wegrutschen gesichert sein."],
+[1,"T","Was bedeutet die Abkürzung PSA?",["Persönliche Schutzausrüstung, z. B. Helm, Sicherheitsschuhe, Gehör-, Augen- und Atemschutz","Produktionssteuerungsanlage","Prüf- und Sicherheitsabteilung","Pausen- und Schichtausgleich"],"Der Arbeitgeber stellt PSA kostenlos; die Beschäftigten müssen sie bestimmungsgemäß tragen."],
+[2,"T","Welche Atemschutzmaske ist gegen alveolengängigen Quarzstaub geeignet?",["Partikelfiltrierende Halbmaske FFP2 oder FFP3, je nach Gefährdung","Einfacher Mund-Nasen-Schutz aus Stoff","Gasfilter Typ A","Gehörschutz"],"Die Auswahl hängt von Staubkonzentration und Grenzwert ab; Tragezeitbegrenzungen beachten."],
+[3,"T","Warum dürfen asbesthaltige Faserzement-Altplatten nicht gebohrt oder geschliffen werden?",["Dabei werden krebserzeugende Asbestfasern freigesetzt","Weil sie dann brechen","Weil sie radioaktiv werden","Weil sich die Farbe ändert"],"Arbeiten an Asbest dürfen nur sachkundige Fachbetriebe mit Schutzmaßnahmen ausführen.","gf"],
+[3,"T","Was ist beim Umgang mit heißem Bitumen besonders zu beachten?",["Verbrennungsgefahr und Dämpfe: Schutzkleidung, Abstand, Temperaturgrenzen und Lüftung","Nichts, Bitumen ist kalt","Nur Gehörschutz tragen","Mit Wasser kühlen ist immer sicher"],"Wasser auf heißem Bitumen kann zu Aufschäumen und Spritzen führen!","as"],
+[3,"T","Welche Gefahr besteht beim Öffnen eines Autoklaven?",["Öffnen unter Restdruck – der Deckel kann aufschlagen und heißer Dampf austreten","Keine, Autoklaven sind drucklos","Nur Lärm","Nur Stromschlag"],"Erst öffnen, wenn der Druck vollständig abgebaut ist; Verriegelungen verhindern Fehlbedienung.","kp"],
+[3,"T","Was ist beim Rückwärtsfahren eines Fahrmischers im Werk oder auf der Baustelle wichtig?",["Einweiser einsetzen, Warnsignal bzw. Kamera nutzen und den Gefahrenbereich freihalten","Schneller fahren, damit es vorbei ist","Personen hinter dem Fahrzeug arbeiten lassen","Hupen reicht immer"],"Der Einweiser steht im Blickfeld des Fahrers, aber außerhalb des Gefahrenbereichs.","tb"],
+[3,"T","Welche Gefahren bestehen an Rütteltischen und Steinformmaschinen?",["Quetschen und Scheren sowie hohe Lärm- und Vibrationsbelastung","Keine, sie laufen langsam","Nur Erfrierungen","Nur Staub aus dem Silo"],"Schutzeinrichtungen dürfen nicht überbrückt werden; Gehörschutz tragen.","vb"],
+[1,"T","Was bedeutet ein gelbes, dreieckiges Sicherheitszeichen?",["Warnung vor einer Gefahr","Ein Gebot","Ein Verbot","Einen Rettungsweg"],"Beispiele: Warnung vor Flurförderzeugen, vor elektrischer Spannung oder vor Absturzgefahr."]
+];
+
+Q.hr=[
+[1,"W","Wie lange darf die Probezeit in einem Berufsausbildungsverhältnis dauern?",["Mindestens 1 Monat, höchstens 4 Monate","Genau 6 Monate","Höchstens 2 Wochen","Unbegrenzt"],"So regelt es das Berufsbildungsgesetz (BBiG)."],
+[1,"W","Wie kann ein Ausbildungsverhältnis während der Probezeit gekündigt werden?",["Jederzeit ohne Kündigungsfrist, aber schriftlich","Nur mit 3 Monaten Frist","Auch mündlich","Gar nicht"],"Nach der Probezeit kann der Betrieb nur noch aus wichtigem Grund fristlos kündigen."],
+[1,"W","Mit welcher Frist kann ein Auszubildender nach der Probezeit kündigen, wenn er die Ausbildung aufgeben oder einen anderen Beruf erlernen will?",["4 Wochen","2 Wochen","3 Monate","Gar nicht"],"Die Kündigung muss schriftlich und mit Angabe des Grundes erfolgen."],
+[1,"W","Wann endet das Ausbildungsverhältnis bei bestandener Abschlussprüfung vor Ablauf der Ausbildungszeit?",["Mit der Bekanntgabe des Ergebnisses durch den Prüfungsausschuss","Am Ende der vertraglichen Ausbildungszeit","Wenn das Zeugnis per Post ankommt","Am Monatsende"],"Wer danach ohne Absprache weiterbeschäftigt wird, hat ein unbefristetes Arbeitsverhältnis."],
+[1,"W","Was passiert, wenn ein Auszubildender die Abschlussprüfung nicht besteht?",["Auf sein Verlangen verlängert sich die Ausbildung bis zur nächsten Wiederholungsprüfung, höchstens um ein Jahr","Er muss sofort den Betrieb verlassen","Er darf nie wieder antreten","Die Ausbildung beginnt komplett neu"],"Die Abschlussprüfung kann zweimal wiederholt werden."],
+[1,"W","Welche Pflicht hat der Auszubildende laut BBiG?",["Am Berufsschulunterricht teilnehmen und den Ausbildungsnachweis führen","Ausbildungsmittel selbst bezahlen","Überstunden ohne Ausgleich leisten","Ausbildungsfremde Arbeiten ausführen"],"Weitere Pflichten: Lernpflicht, Weisungen befolgen, Betriebsordnung einhalten, Betriebsgeheimnisse wahren."],
+[1,"W","Welche Pflicht hat der Ausbildungsbetrieb?",["Ausbildungsmittel kostenlos stellen und für die Berufsschule freistellen","Den Azubi für Privatarbeiten einsetzen","Die Berufsschule ersetzen","Prüfungsgebühren vom Lohn abziehen"],"Außerdem muss er am Ende ein Zeugnis ausstellen."],
+[1,"W","Wo wird der Ausbildungsvertrag eingetragen?",["Im Verzeichnis der Berufsausbildungsverhältnisse bei der zuständigen Kammer (IHK)","Bei der Agentur für Arbeit","Beim Finanzamt","Beim Einwohnermeldeamt"],"Ohne Eintragung keine Zulassung zur Prüfung."],
+[1,"W","Für wen gilt das Jugendarbeitsschutzgesetz?",["Für Beschäftigte unter 18 Jahren","Für alle Auszubildenden","Für Beschäftigte unter 25 Jahren","Nur für Schülerpraktikanten"],"Volljährige Auszubildende fallen unter das Arbeitszeitgesetz."],
+[1,"W","Wie lange dürfen Jugendliche höchstens arbeiten?",["8 Stunden täglich und 40 Stunden wöchentlich","10 Stunden täglich und 48 Stunden wöchentlich","6 Stunden täglich","12 Stunden täglich"],"Außerdem gilt grundsätzlich die Fünf-Tage-Woche."],
+[1,"W","Welche Ruhepause steht Jugendlichen bei mehr als 6 Stunden Arbeitszeit zu?",["60 Minuten","30 Minuten","15 Minuten","90 Minuten"],"Bei mehr als 4,5 bis 6 Stunden sind es 30 Minuten. Als Pause zählen nur Unterbrechungen von mindestens 15 Minuten."],
+[1,"W","Wie viel Urlaub steht Jugendlichen zu, die zu Beginn des Kalenderjahres 16, aber noch nicht 17 Jahre alt sind?",["27 Werktage","30 Werktage","25 Werktage","24 Werktage"],"Unter 16: 30, unter 17: 27, unter 18: 25 Werktage. Erwachsene haben gesetzlich mindestens 24 Werktage."],
+[1,"W","Dürfen Jugendliche nach einem Berufsschultag mit mehr als fünf Unterrichtsstunden à 45 Minuten noch im Betrieb arbeiten?",["Nein, einmal in der Woche gilt dann ein Beschäftigungsverbot","Ja, immer","Ja, aber nur 4 Stunden","Nur am Wochenende"],"Der Tag wird mit 8 Stunden auf die Arbeitszeit angerechnet."],
+[1,"W","Wie lange dürfen Erwachsene nach dem Arbeitszeitgesetz werktäglich arbeiten?",["8 Stunden, verlängerbar auf 10 Stunden mit Ausgleich","12 Stunden ohne Ausgleich","6 Stunden","Unbegrenzt"],"Im Durchschnitt von 6 Monaten müssen 8 Stunden eingehalten werden. Die Ruhezeit beträgt mindestens 11 Stunden."],
+[1,"W","Ab wie vielen ständigen wahlberechtigten Arbeitnehmern kann ein Betriebsrat gewählt werden?",["Ab 5, von denen 3 wählbar sind","Ab 20","Ab 100","Ab 1"],"Der Betriebsrat wird für 4 Jahre gewählt."],
+[1,"W","Wer kann in die Jugend- und Auszubildendenvertretung (JAV) gewählt werden?",["Beschäftigte unter 25 Jahren","Nur Beschäftigte über 25","Nur der Ausbilder","Nur Betriebsratsmitglieder"],"Voraussetzung: mindestens 5 Jugendliche oder Azubis unter 25 und ein Betriebsrat. Die Amtszeit beträgt 2 Jahre."],
+[2,"W","Was passiert, wenn der Arbeitgeber vor einer Kündigung den Betriebsrat nicht anhört?",["Die Kündigung ist unwirksam","Die Kündigung gilt trotzdem","Der Betriebsrat wird aufgelöst","Der Arbeitnehmer muss eine Strafe zahlen"],"Der Betriebsrat muss angehört werden, kann eine Kündigung aber in der Regel nicht verhindern."],
+[2,"W","Bei welcher Angelegenheit hat der Betriebsrat ein echtes Mitbestimmungsrecht?",["Beginn und Ende der täglichen Arbeitszeit und der Pausen","Kauf einer neuen Maschine","Höhe der Gewinnausschüttung","Auswahl des Firmenlogos"],"In sozialen Angelegenheiten (§ 87 BetrVG) braucht der Arbeitgeber die Zustimmung des Betriebsrats."],
+[1,"W","Wer schließt einen Tarifvertrag ab?",["Gewerkschaft und Arbeitgeberverband oder einzelner Arbeitgeber","Betriebsrat und Arbeitgeber","Staat und Gewerkschaft","Arbeitnehmer und Ausbilder"],"Betriebsrat und Arbeitgeber schließen dagegen Betriebsvereinbarungen."],
+[1,"W","Was regelt ein Manteltarifvertrag?",["Allgemeine Arbeitsbedingungen wie Arbeitszeit, Urlaub und Zuschläge","Nur die Lohnhöhe","Die Betriebsratswahl","Die Rente"],"Die Entgelthöhe steht im Lohn- bzw. Entgelttarifvertrag."],
+[2,"W","Was bedeutet die Friedenspflicht?",["Während der Laufzeit eines Tarifvertrags sind Arbeitskämpfe über die geregelten Punkte verboten","Streit im Betrieb ist verboten","Der Betriebsrat darf nicht streiken","Es gibt keine Kündigungen"],"Erst nach Ablauf bzw. Kündigung des Tarifvertrags sind Streiks möglich."],
+[2,"W","Was versteht man unter Tarifautonomie?",["Das Recht der Tarifparteien, Tarifverträge ohne staatliche Einmischung auszuhandeln","Das Recht des Staates, Löhne festzulegen","Das Recht jedes Arbeitnehmers, seinen Lohn selbst festzulegen","Ein Verbot von Gewerkschaften"],"Sie ist durch die Koalitionsfreiheit im Grundgesetz (Art. 9) geschützt."],
+[1,"W","Welche Sozialversicherung finanziert der Arbeitgeber allein?",["Gesetzliche Unfallversicherung","Krankenversicherung","Rentenversicherung","Arbeitslosenversicherung"],"Träger sind die Berufsgenossenschaften."],
+[1,"W","Welche fünf Zweige hat die gesetzliche Sozialversicherung?",["Kranken-, Pflege-, Renten-, Arbeitslosen- und Unfallversicherung","Kranken-, Haftpflicht-, Kfz-, Hausrat- und Lebensversicherung","Renten-, Steuer-, Kinder-, Wohn- und Urlaubsversicherung","Nur Kranken- und Rentenversicherung"],"Haftpflicht- oder Hausratversicherungen sind freiwillige private Versicherungen."],
+[1,"W","Wer ist Träger der gesetzlichen Arbeitslosenversicherung?",["Die Bundesagentur für Arbeit","Die Deutsche Rentenversicherung","Die Berufsgenossenschaft","Das Finanzamt"],"Die Deutsche Rentenversicherung ist Träger der Rentenversicherung."],
+[1,"W","Wie ergibt sich das Nettoentgelt?",["Bruttoentgelt minus Steuern minus Arbeitnehmeranteile zur Sozialversicherung","Bruttoentgelt plus Steuern","Bruttoentgelt minus Arbeitgeberanteile","Stundenlohn mal 40"],"Zu den Steuern zählen die Lohnsteuer und gegebenenfalls Kirchensteuer und Solidaritätszuschlag."],
+[2,"W","Für wen gilt das Kündigungsschutzgesetz?",["Für Arbeitnehmer, die länger als 6 Monate in einem Betrieb mit mehr als 10 Beschäftigten arbeiten","Für alle ab dem ersten Tag","Nur für Auszubildende","Nur für Beamte"],"Dann braucht eine Kündigung einen personen-, verhaltens- oder betriebsbedingten Grund."],
+[2,"W","Innerhalb welcher Frist muss eine Kündigungsschutzklage beim Arbeitsgericht erhoben werden?",["3 Wochen nach Zugang der Kündigung","3 Monate","1 Jahr","Es gibt keine Frist"],"Danach gilt die Kündigung als wirksam."],
+[1,"W","Wie lang ist die gesetzliche Grundkündigungsfrist im Arbeitsverhältnis?",["4 Wochen zum 15. oder zum Ende eines Kalendermonats","1 Woche","6 Monate","24 Stunden"],"Für den Arbeitgeber verlängert sie sich mit der Dauer der Betriebszugehörigkeit."],
+[2,"W","Was ist der Zweck einer Abmahnung?",["Ein Fehlverhalten zu beanstanden und für den Wiederholungsfall Konsequenzen anzudrohen","Den Lohn zu erhöhen","Ein Lob auszusprechen","Den Urlaub zu genehmigen"],"Vor einer verhaltensbedingten Kündigung ist in der Regel eine Abmahnung nötig."],
+[1,"W","Wie lange dauert die Mutterschutzfrist nach der Geburt in der Regel?",["8 Wochen","2 Wochen","6 Monate","1 Jahr"],"Vor der Geburt beginnt die Schutzfrist 6 Wochen vorher."],
+[1,"W","Welche Unternehmensform haftet nur mit dem Gesellschaftsvermögen und braucht mindestens 25.000 € Stammkapital?",["GmbH","OHG","Einzelunternehmen","KG"],"Die AG braucht mindestens 50.000 € Grundkapital."],
+[2,"W","Welche Organe hat eine Aktiengesellschaft?",["Vorstand, Aufsichtsrat und Hauptversammlung","Geschäftsführer und Gesellschafterversammlung","Nur den Inhaber","Betriebsrat und JAV"],"Der Vorstand leitet, der Aufsichtsrat kontrolliert, die Hauptversammlung der Aktionäre beschließt z. B. über die Gewinnverwendung."],
+[2,"W","Wie haftet ein Kommanditist in einer KG?",["Nur mit seiner Einlage","Unbeschränkt mit seinem Privatvermögen","Gar nicht","Gemeinsam mit dem Staat"],"Der Komplementär haftet unbeschränkt."],
+[1,"W","Zu welchem Wirtschaftssektor gehört die Gewinnung von Kies und Kalkstein?",["Primärer Sektor (Urproduktion)","Sekundärer Sektor (Verarbeitung)","Tertiärer Sektor (Dienstleistung)","Quartärer Sektor"],"Ein Zementwerk, das Rohstoffe zu Zement verarbeitet, gehört zum sekundären Sektor."],
+[1,"W","Was besagt das ökonomische Minimalprinzip?",["Ein festgelegtes Ziel mit möglichst geringem Mitteleinsatz erreichen","Mit gegebenen Mitteln den größten Erfolg erzielen","Möglichst wenig arbeiten","Möglichst viel ausgeben"],"Das Maximalprinzip ist die Umkehrung: mit gegebenen Mitteln den größtmöglichen Erfolg."],
+[1,"W","Ab welchem Alter ist man in Deutschland voll geschäftsfähig?",["Ab 18 Jahren","Ab 16 Jahren","Ab 14 Jahren","Ab 21 Jahren"],"Von 7 bis 17 Jahren ist man beschränkt geschäftsfähig; Verträge brauchen dann meist die Zustimmung der Eltern (Ausnahme: Taschengeldparagraf)."],
+[1,"W","Wie kommt ein Kaufvertrag zustande?",["Durch zwei übereinstimmende Willenserklärungen: Antrag und Annahme","Nur durch Unterschrift beim Notar","Nur durch Bezahlen","Durch Anschauen der Ware"],"Ein Vertrag kann auch mündlich oder durch schlüssiges Handeln geschlossen werden."],
+[1,"W","Welche Note entspricht im IHK-Notenschlüssel 81 bis 91 Punkten?",["Gut (2)","Sehr gut (1)","Befriedigend (3)","Ausreichend (4)"],"100–92 sehr gut, 91–81 gut, 80–67 befriedigend, 66–50 ausreichend, 49–30 mangelhaft, 29–0 ungenügend."],
+[1,"W","Wo findet die Berufsausbildung im dualen System statt?",["Im Ausbildungsbetrieb und in der Berufsschule","Nur in der Berufsschule","Nur an der Universität","Nur im Betrieb"],"Grundlage im Betrieb ist der Ausbildungsrahmenplan, in der Schule der Rahmenlehrplan der KMK."],
+[2,"W","Welcher Fortbildungsabschluss baut typischerweise auf die Ausbildung zum Verfahrensmechaniker auf?",["Industriemeister/in (IHK) oder staatlich geprüfte/r Techniker/in","Abitur","Facharzt","Bachelor ohne Hochschulzugang"],"Aufstiegs-BAföG kann die Fortbildung finanziell fördern."],
+[1,"W","Was ist ein qualifiziertes Arbeitszeugnis?",["Ein Zeugnis mit Angaben zu Art und Dauer der Tätigkeit sowie zu Leistung und Verhalten","Ein Zeugnis nur mit Name und Dauer","Ein Schulzeugnis","Ein ärztliches Attest"],"Das einfache Zeugnis enthält nur Art und Dauer; das qualifizierte gibt es auf Verlangen."],
+[2,"W","An wen wendet man sich bei Streit aus einem Ausbildungsverhältnis vor einer Klage beim Arbeitsgericht?",["An den Schlichtungsausschuss der zuständigen Kammer, sofern eingerichtet","An das Amtsgericht","An die Polizei","An die Krankenkasse"],"Erst nach dem Schlichtungsverfahren kann geklagt werden."],
+[2,"W","Welche Aufgabe hat eine Gewerkschaft?",["Die Interessen der Arbeitnehmer vertreten, z. B. in Tarifverhandlungen","Steuern eintreiben","Unternehmen leiten","Berufsschulen betreiben"],"Die Mitgliedschaft ist freiwillig (Koalitionsfreiheit)."],
+[1,"W","Welche betrieblichen Produktionsfaktoren unterscheidet die Betriebswirtschaftslehre?",["Ausführende Arbeit, Betriebsmittel, Werkstoffe und dispositive Arbeit (Leitung)","Boden, Wasser und Luft","Geld, Gold und Silber","Nur Maschinen"],"Volkswirtschaftlich unterscheidet man Arbeit, Boden und Kapital."],
+[2,"W","Was bedeutet Inflation?",["Ein anhaltender Anstieg des Preisniveaus – die Kaufkraft des Geldes sinkt","Sinkende Preise","Steigende Löhne bei sinkenden Preisen","Eine Steuer"],"Steigen die Preise stärker als der Lohn, sinkt der Reallohn."],
+[2,"W","Was regelt die Datenschutz-Grundverordnung (DSGVO) im Betrieb?",["Den Umgang mit personenbezogenen Daten von Beschäftigten und Kunden","Die Arbeitszeit","Die Abfallentsorgung","Die Maschinensicherheit"],"Personaldaten dürfen nur zweckgebunden verarbeitet werden."],
+[1,"W","Wer ist für die Abnahme der Zwischen- und Abschlussprüfung zuständig?",["Der Prüfungsausschuss der zuständigen Kammer (IHK)","Die Berufsschule allein","Der Ausbilder allein","Die Agentur für Arbeit"],"Der Prüfungsausschuss ist mit Arbeitgeber- und Arbeitnehmervertretern sowie einer Lehrkraft besetzt."]
+];
+
+Q.calc=[
+[1,"M","Wie viele Liter entsprechen 1 m³?",["1000 l","100 l","10 l","10 000 l"],"1 m³ = 1000 dm³ = 1000 l."],
+[1,"M","Wie viele mm² hat 1 cm²?",["100 mm²","10 mm²","1000 mm²","1 mm²"],"1 cm = 10 mm → 1 cm² = 10 mm · 10 mm = 100 mm²."],
+[1,"M","Wie rechnet man Grad Celsius in Kelvin um?",["T in K = ϑ in °C + 273","T in K = ϑ in °C · 273","T in K = ϑ in °C − 273","T in K = ϑ in °C / 273"],"0 °C entsprechen 273 K; 1450 °C entsprechen 1723 K."],
+[1,"M","1 bar entspricht …",["100 000 Pa = 10 N/cm²","1 N/m²","1000 Pa","1 N/mm²"],"1 N/mm² = 1 MPa = 10 bar."],
+[1,"M","Was ist 1 kWh?",["Eine Energiemenge: 1 kW Leistung über 1 Stunde","Eine Leistung","Eine Spannung","Eine Kraft"],"1 kWh = 3,6 MJ."],
+[1,"M","Mit welcher Formel berechnet man die Kreisfläche aus dem Durchmesser?",["A = π · d² / 4","A = π · d","A = 2 · π · d","A = d² · 4"],"Mit dem Radius gilt gleichwertig A = π · r²."],
+[1,"M","Mit welcher Formel berechnet man das Volumen eines Kegels, z. B. einer Schütthalde?",["V = ⅓ · Grundfläche · Höhe","V = Grundfläche · Höhe","V = ½ · Grundfläche · Höhe","V = π · d · h"],"Ein Zylinder hätte V = Grundfläche · Höhe."],
+[1,"M","Was gibt die Einheit t/h an?",["Einen Massestrom, z. B. die Förderleistung eines Bandes","Eine Geschwindigkeit","Eine Dichte","Einen Druck"],"Beispiel: Eine Mühle mahlt 120 t/h – in 8 Stunden also 960 t."]
+];
+
+// Reihenfolge-Aufgaben: [Station, Jahr, Prüfungsbereich, Aufgabe, [Schritte in richtiger Reihenfolge], Erklärung, Fachrichtung]
+const ORD=[
+["kiln",2,"T","Zementherstellung: Bringe die Stationen in die richtige Reihenfolge.",["Kalkstein und Ton gewinnen und brechen","Im Mischbett vorhomogenisieren","Rohmehl mahlen und trocknen","Im Wärmetauscher vorwärmen und im Drehrohrofen brennen","Klinker im Rostkühler kühlen","Klinker mit Gips zu Zement mahlen"],"So läuft das Trockenverfahren in einem modernen Zementwerk ab."],
+["kiln",2,"T","Technischer Kalkkreislauf: Ordne die Schritte.",["Kalkstein (CaCO₃) brennen","Branntkalk (CaO) mit Wasser löschen","Kalkhydrat (Ca(OH)₂) zu Mörtel verarbeiten","Mörtel erhärtet durch CO₂ aus der Luft wieder zu CaCO₃"],"Am Ende steht wieder Calciumcarbonat – der Kreislauf schließt sich."],
+["kiln",3,"T","Kalksandsteinherstellung: Ordne die Arbeitsschritte.",["Branntkalk und Sand dosieren","Mit Wasser mischen","Im Reaktor ablöschen","Nachmischen und Pressfeuchte einstellen","Rohlinge pressen","Im Autoklaven dampfhärten"],"Erst nach dem Ablöschen wird gepresst, damit der Kalk die Rohlinge nicht sprengt.","kp"],
+["kiln",3,"T","Porenbetonherstellung: Ordne die Arbeitsschritte.",["Rohstoffe mit Aluminiumpaste mischen","Brei in Gießformen füllen","Auftreiben und ansteifen lassen","Kuchen mit Drähten schneiden","Autoklavieren","Steine verpacken"],"Geschnitten wird im grünen Zustand – danach härtet der Porenbeton im Autoklaven.","kp"],
+["kiln",3,"T","Gipsplattenherstellung: Ordne die Arbeitsschritte.",["Stuckgips mit Wasser, Schaum und Zusätzen mischen","Gipsbrei auf die untere Kartonbahn geben und mit Oberkarton abdecken","Auf dem Abbindeband abbinden lassen","Strang mit der Schere ablängen","Platten im Trockner trocknen","Platten bündeln und stapeln"],"Erst nach dem Abbinden ist der Strang fest genug zum Schneiden.","gf"],
+["kiln",3,"T","Transportbeton: Ordne den Ablauf.",["Rezeptur aufrufen und Ausgangsstoffe verwiegen","Im Zwangsmischer mischen","Fahrmischer beladen und Lieferschein erstellen","Transport zur Baustelle mit drehender Trommel","Übergabe und Annahmeprüfung auf der Baustelle","Restbeton im Werk recyceln"],"Ab der ersten Wasserzugabe läuft die Zeit bis zur Entladung.","tb"],
+["kiln",3,"T","Asphalt-Chargenmischanlage: Ordne den Materialfluss.",["Kaltdosierung der Gesteinskörnungen","Trocknen und Erhitzen in der Trockentrommel","Heißelevator","Siebmaschine und Heißsilos","Gestein, Füller und Bitumen verwiegen","Im Mischer mischen und ins Verladesilo fördern"],"Füller und Bitumen werden getrennt verwogen und im Mischer zugegeben.","as"],
+["kiln",3,"T","Betonfertigteil: Ordne die Arbeitsschritte.",["Schalung reinigen und Trennmittel auftragen","Bewehrung mit Abstandhaltern einlegen","Beton einbringen","Beton verdichten","Wärmebehandeln bzw. erhärten lassen","Entschalen und nachbehandeln"],"Abstandhalter sichern die geforderte Betondeckung.","vb"],
+["quarry",2,"T","Kieswerk: Ordne die Verfahrensschritte.",["Mit dem Schwimmbagger gewinnen","Vorsieben und Überkorn abtrennen","Waschen (Schwertwäsche)","In Lieferkörnungen klassieren","Entwässern","Auf Halde oder in Boxen lagern"],"Das Waschwasser wird geklärt und im Kreislauf geführt."],
+["safety",1,"T","Die fünf Sicherheitsregeln der Elektrotechnik: Ordne sie.",["Freischalten","Gegen Wiedereinschalten sichern","Spannungsfreiheit allpolig feststellen","Erden und kurzschließen","Benachbarte, unter Spannung stehende Teile abdecken oder abschranken"],"Nach Abschluss der Arbeiten werden die Regeln in umgekehrter Reihenfolge aufgehoben."],
+["safety",1,"T","Rettungskette: Ordne die Glieder.",["Sofortmaßnahmen und Unfallstelle absichern","Notruf 112","Weitere Erste Hilfe","Rettungsdienst","Krankenhaus"],"Eigenschutz geht immer vor."],
+["machine",2,"A","Lagertausch an einem Förderer: Ordne die Arbeitsschritte.",["Anlage abschalten und gegen Wiedereinschalten sichern","Lager demontieren und Welle prüfen","Neues Lager montieren und schmieren","Schutzeinrichtungen wieder anbringen","Probelauf durchführen","Arbeiten dokumentieren"],"Schutzeinrichtungen gehören vor dem Probelauf wieder an ihren Platz."],
+["lab",2,"T","Siebanalyse: Ordne die Arbeitsschritte.",["Repräsentative Probe entnehmen","Probe mit dem Riffelteiler teilen","Probe trocknen und wiegen","Durch den Siebsatz sieben","Rückstände auf jedem Sieb wiegen","Sieblinie berechnen und zeichnen"],"Die Summe aller Rückstände sollte die Einwaage ergeben (kleine Verluste sind zulässig)."],
+["workshop",2,"T","Vergüten: Ordne die Schritte der Wärmebehandlung.",["Auf Härtetemperatur erwärmen","Temperatur halten (durchwärmen)","In Wasser oder Öl abschrecken","Bei hoher Temperatur anlassen"],"Härten plus Anlassen bei hoher Temperatur ergibt Vergüten."],
+["lab",2,"T","Betonwürfel prüfen: Ordne die Schritte.",["Würfelform 150 mm füllen und verdichten","Probekörper etwa 1 Tag in der Form lagern","Entschalen und unter Wasser lagern","Nach 28 Tagen Maße und Masse bestimmen","In der Druckprüfmaschine bis zum Bruch belasten"],"Druckfestigkeit = Bruchkraft / Druckfläche."],
+["office",1,"A","Gewindebohrung herstellen: Ordne den Arbeitsplan.",["Anreißen","Körnen","Kernloch bohren","Senken bzw. entgraten","Gewinde schneiden"],"Das Ansenken erleichtert das Anschneiden des Gewindes."],
+["control",2,"T","Förderanlage mit drei Bändern: In welcher Reihenfolge wird gestartet?",["Anlaufwarnung (Hupe)","Band 3 (Abwurf ins Silo) starten","Band 2 starten","Band 1 starten","Aufgabe (Dosierung) freigeben"],"Gegen den Materialfluss starten – so wird nie auf ein stehendes Band abgeworfen."],
+["hr",1,"W","Lohnabrechnung: Ordne die Rechenschritte.",["Bruttoentgelt ermitteln","Steuern abziehen","Arbeitnehmeranteile zur Sozialversicherung abziehen","Nettoentgelt auszahlen"],"Steuern und Sozialversicherungsbeiträge werden vom Bruttoentgelt berechnet."],
+["control",2,"T","Regelkreis: Ordne den Wirkungsablauf, beginnend beim Messen.",["Istwert (Regelgröße x) messen","Mit dem Sollwert (Führungsgröße w) vergleichen","Regler bildet die Stellgröße y","Stellglied greift in die Strecke ein","Regelgröße ändert sich und wird erneut gemessen"],"Die Rückführung des Messwerts schließt den Kreis."],
+["office",2,"A","Instandsetzung planen: Ordne die Schritte.",["Schaden aufnehmen und Ursache eingrenzen","Ersatzteile, Werkzeug und Personal planen","Freigabe einholen und Anlage sichern","Instandsetzung durchführen","Funktion prüfen und Anlage übergeben","Arbeiten dokumentieren"],"Die Dokumentation fließt in die künftige Instandhaltungsplanung ein."]
+];
+// Rechenaufgaben mit Zufallswerten (Technische Mathematik)
+const pick=a=>a[Math.random()*a.length|0];
+const rnd=(a,b,s)=>{const n=Math.round((b-a)/s);return +(a+s*(Math.random()*(n+1)|0)).toFixed(6)};
+const de=(x,d)=>Number(x).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=x=>x<0?'− '+de(-x,2):'+'+de(x,2);
+const G=[
+{id:'dichte',yr:1,f(){const m=rnd(7.8,8.6,0.05),a=m/0.003375;return{q:`Ein Betonwürfel mit 150 mm Kantenlänge wiegt ${de(m,2)} kg. Berechne seine Rohdichte in kg/m³.`,a,u:'kg/m³',d:0,ex:`V = 0,15 m · 0,15 m · 0,15 m = 0,003375 m³; ρ = m / V = ${de(m,2)} kg / 0,003375 m³ ≈ ${de(a,0)} kg/m³`}}},
+{id:'halde',yr:1,f(){const V=rnd(200,1200,10),r=pick([1.5,1.6,1.7,1.8]),a=V*r;return{q:`Eine Halde Kies 2/8 hat ein Volumen von ${de(V,0)} m³. Die Schüttdichte beträgt ${de(r,1)} t/m³. Wie viele Tonnen liegen auf der Halde?`,a,u:'t',d:0,ex:`m = V · ρ = ${de(V,0)} m³ · ${de(r,1)} t/m³ = ${de(a,0)} t`}}},
+{id:'silo',yr:1,f(){const d=pick([6,8,10,12]),h=rnd(15,40,1),V=Math.PI*d*d/4*h,a=V*1.2;return{q:`Ein zylindrisches Zementsilo hat einen Innendurchmesser von ${d} m und eine Füllhöhe von ${h} m. Die Schüttdichte des Zements beträgt 1,2 t/m³. Wie viele Tonnen Zement sind eingelagert?`,a,u:'t',d:0,ex:`V = π · d² / 4 · h = π · (${d} m)² / 4 · ${h} m ≈ ${de(V,1)} m³; m = V · ρ ≈ ${de(V,1)} m³ · 1,2 t/m³ ≈ ${de(a,0)} t`}}},
+{id:'wz',yr:2,f(){const Z=rnd(260,380,5),W=rnd(140,200,5),a=W/Z;return{q:`Eine Betonrezeptur enthält je m³ ${Z} kg Zement und ${W} kg Wasser. Wie groß ist der w/z-Wert?`,a,u:'',d:2,tol:0.006,ex:`w/z = W / Z = ${W} kg / ${Z} kg ≈ ${de(a,2)}`}}},
+{id:'wasser',yr:2,f(){const Z=rnd(270,380,5),w=pick([0.45,0.5,0.55,0.6]),a=Z*w;return{q:`Für einen Beton sind ${Z} kg Zement je m³ und ein w/z-Wert von ${de(w,2)} vorgesehen. Wie viel Wasser (kg/m³) wird insgesamt benötigt?`,a,u:'kg/m³',d:1,tol:0.6,ex:`W = w/z · Z = ${de(w,2)} · ${Z} kg = ${de(a,1)} kg`}}},
+{id:'zugabe',yr:2,f(){const W=rnd(160,190,5),S=rnd(700,900,10),p=pick([3,4,5,6]),ws=S*p/100,a=W-ws;return{q:`Gesamtwasser laut Rezeptur: ${W} kg/m³. Je m³ werden ${S} kg Sand 0/2 (trocken gerechnet) dosiert; der Sand hat ${p} % Oberflächenfeuchte (bezogen auf die Trockenmasse). Wie viel Zugabewasser (kg/m³) muss die Anlage noch dosieren?`,a,u:'kg/m³',d:0,tol:1,ex:`Wasser im Sand = ${S} kg · ${p} % = ${de(ws,0)} kg; Zugabewasser = ${W} kg − ${de(ws,0)} kg = ${de(a,0)} kg. Verwogen werden dafür ${de(S+ws,0)} kg feuchter Sand.`}}},
+{id:'darr',yr:1,f(){const mt=rnd(500,1100,5),p=rnd(2,9,0.1),mf=Math.round(mt*(1+p/100)*10)/10,a=(mf-mt)/mt*100;return{q:`Eine feuchte Sandprobe wiegt ${de(mf,1)} g, nach dem Trocknen bei 105 °C noch ${de(mt,0)} g. Berechne den Wassergehalt in % (bezogen auf die Trockenmasse).`,a,u:'%',d:1,tol:0.1,ex:`w = (m_f − m_t) / m_t · 100 % = (${de(mf,1)} − ${de(mt,0)}) g / ${de(mt,0)} g · 100 % ≈ ${de(a,1)} %`}}},
+{id:'gv',yr:2,f(){const m1=rnd(1,2,0.001),g=rnd(33,37,0.1),m2=Math.round(m1*(1-g/100)*1000)/1000,a=(m1-m2)/m1*100;return{q:`Eine Rohmehlprobe wiegt vor dem Glühen bei 950 °C ${de(m1,3)} g, danach ${de(m2,3)} g. Wie hoch ist der Glühverlust in %?`,a,u:'%',d:1,tol:0.1,ex:`GV = (m₁ − m₂) / m₁ · 100 % = (${de(m1,3)} − ${de(m2,3)}) g / ${de(m1,3)} g · 100 % ≈ ${de(a,1)} %`}}},
+{id:'sieb',yr:2,f(){const M=rnd(1500,3000,50),r1=Math.round(M*rnd(0.1,0.3,0.01)),r2=Math.round(M*rnd(0.15,0.35,0.01)),a=(M-r1-r2)/M*100;return{q:`Siebanalyse: Einwaage ${de(M,0)} g. Rückstand auf dem 8-mm-Sieb: ${r1} g, auf dem 4-mm-Sieb: ${r2} g. Wie viel Prozent gehen durch das 4-mm-Sieb (Siebdurchgang)?`,a,u:'%',d:1,tol:0.2,ex:`Durchgang = (${de(M,0)} − ${r1} − ${r2}) g / ${de(M,0)} g · 100 % ≈ ${de(a,1)} %`}}},
+{id:'band',yr:2,f(){const q=rnd(40,120,5),v=rnd(1.5,3.5,0.1),a=q*v*3.6;return{q:`Auf einem Gurtförderer liegen ${q} kg Material je Meter Gurt. Die Gurtgeschwindigkeit beträgt ${de(v,1)} m/s. Wie groß ist der Förderstrom in t/h?`,a,u:'t/h',d:0,ex:`Q = q · v = ${q} kg/m · ${de(v,1)} m/s = ${de(q*v,0)} kg/s; 1 kg/s = 3,6 t/h → Q ≈ ${de(a,0)} t/h`}}},
+{id:'zeit',yr:1,f(){const C=rnd(2000,8000,500),L=rnd(80,250,10),a=C/L;return{q:`Ein leeres Zementsilo fasst ${de(C,0)} t. Die Zementmühle leistet ${L} t/h. Nach wie vielen Stunden ist das Silo voll?`,a,u:'h',d:1,tol:0.1,ex:`t = Masse / Leistung = ${de(C,0)} t / ${L} t/h ≈ ${de(a,1)} h`}}},
+{id:'anteil',yr:1,f(){const M=rnd(150,400,10),p=rnd(74,80,1),a=M*p/100;return{q:`Für ${M} t Rohmehl werden ${p} % Kalkstein benötigt. Wie viele Tonnen Kalkstein sind das?`,a,u:'t',d:1,tol:0.1,ex:`${M} t · ${p} / 100 = ${de(a,1)} t`}}},
+{id:'fahrm',yr:2,f(){const Z=rnd(280,360,10),V=pick([6,7,8,9,10]),a=Z*V;return{q:`Rezeptur: ${Z} kg Zement je m³. Ein Fahrmischer wird mit ${V} m³ Beton beladen. Wie viel kg Zement werden verwogen?`,a,u:'kg',d:0,tol:0.5,ex:`${Z} kg/m³ · ${V} m³ = ${de(a,0)} kg`}}},
+{id:'zahnrad',yr:1,f(){const n1=pick([1450,1480,970,2900]),z1=rnd(15,25,1),z2=rnd(40,90,1),a=n1*z1/z2;return{q:`Ein Motor treibt mit n₁ = ${de(n1,0)} 1/min ein Zahnrad mit z₁ = ${z1} Zähnen an. Das getriebene Rad hat z₂ = ${z2} Zähne. Berechne die Abtriebsdrehzahl n₂.`,a,u:'1/min',d:0,ex:`i = z₂ / z₁ = ${z2} / ${z1} ≈ ${de(z2/z1,2)}; n₂ = n₁ / i = ${de(n1,0)} · ${z1} / ${z2} ≈ ${de(a,0)} 1/min`}}},
+{id:'riemen',yr:1,f(){const d1=rnd(100,200,10),d2=rnd(250,600,10),a=1450*d1/d2;return{q:`Keilriementrieb: Motorscheibe d₁ = ${d1} mm bei n₁ = 1450 1/min, getriebene Scheibe d₂ = ${d2} mm. Welche Drehzahl hat die getriebene Welle (ohne Schlupf)?`,a,u:'1/min',d:0,ex:`n₁ · d₁ = n₂ · d₂ → n₂ = 1450 · ${d1} / ${d2} ≈ ${de(a,0)} 1/min`}}},
+{id:'ohm',yr:1,f(){const R=rnd(20,200,5),a=230/R;return{q:`An einem Heizwiderstand von ${R} Ω liegt eine Spannung von 230 V. Welcher Strom fließt?`,a,u:'A',d:2,ex:`I = U / R = 230 V / ${R} Ω ≈ ${de(a,2)} A`}}},
+{id:'leist',yr:1,f(){const I=rnd(2,16,0.5),a=230*I;return{q:`Ein Verbraucher nimmt an 230 V einen Strom von ${de(I,1)} A auf. Wie groß ist seine Leistung (P = U · I)?`,a,u:'W',d:0,ex:`P = U · I = 230 V · ${de(I,1)} A = ${de(a,0)} W`}}},
+{id:'kosten',yr:1,f(){const P=rnd(55,400,5),t=rnd(8,24,1),pr=pick([0.18,0.2,0.22,0.25]),a=P*t*pr;return{q:`Ein Mühlenmotor nimmt ${P} kW auf und läuft ${t} Stunden am Tag. Der Strom kostet ${de(pr,2)} €/kWh. Wie hoch sind die täglichen Stromkosten?`,a,u:'€',d:2,ex:`W = P · t = ${P} kW · ${t} h = ${de(P*t,0)} kWh; Kosten = ${de(P*t,0)} kWh · ${de(pr,2)} €/kWh = ${de(a,2)} €`}}},
+{id:'hydr',yr:2,f(){const d=pick([40,50,63,80,100]),p=rnd(80,200,10),A=Math.PI*(d/10)**2/4,a=p*10*A/1000;return{q:`Ein Hydraulikzylinder hat einen Kolbendurchmesser von ${d} mm, der Systemdruck beträgt ${p} bar. Wie groß ist die Kolbenkraft in kN (ohne Reibung)?`,a,u:'kN',d:1,ex:`A = π · (${de(d/10,1)} cm)² / 4 ≈ ${de(A,2)} cm²; 1 bar = 10 N/cm² → F = ${p} · 10 N/cm² · ${de(A,2)} cm² ≈ ${de(a*1000,0)} N ≈ ${de(a,1)} kN`}}},
+{id:'hub',yr:1,f(){const m=rnd(200,2000,50),h=rnd(5,40,1),t=rnd(10,60,5),a=m*9.81*h/t;return{q:`Ein Becherwerk hebt ${de(m,0)} kg Rohmehl in ${t} s um ${h} m. Welche Hubleistung in W ist dafür mindestens nötig? (g = 9,81 m/s²)`,a,u:'W',d:0,ex:`P = m · g · h / t = ${de(m,0)} kg · 9,81 m/s² · ${h} m / ${t} s ≈ ${de(a,0)} W`}}},
+{id:'eta',yr:1,f(){const Pz=rnd(30,200,5),e=rnd(0.75,0.95,0.01),Pa=Math.round(Pz*e*10)/10,a=Pa/Pz*100;return{q:`Ein Getriebemotor nimmt ${Pz} kW elektrische Leistung auf und gibt ${de(Pa,1)} kW an der Welle ab. Wie groß ist der Wirkungsgrad in %?`,a,u:'%',d:1,tol:0.2,ex:`η = P_ab / P_zu = ${de(Pa,1)} kW / ${Pz} kW ≈ ${de(a/100,3)} = ${de(a,1)} %`}}},
+{id:'bohren',yr:1,f(){const v=pick([20,25,30]),d=pick([6,8,10,12,16,20]),a=v*1000/(Math.PI*d);return{q:`Mit einem HSS-Bohrer ⌀ ${d} mm soll Baustahl mit einer Schnittgeschwindigkeit von ${v} m/min gebohrt werden. Welche Drehzahl ist einzustellen?`,a,u:'1/min',d:0,ex:`n = vc · 1000 / (π · d) = ${v} · 1000 / (π · ${d}) ≈ ${de(a,0)} 1/min`}}},
+{id:'tol',yr:1,f(){const N=rnd(20,80,1),es=pick([0.1,0.2,0.05,0.15]),ei=pick([-0.1,-0.05,-0.2,0]),a=es-ei;return{q:`Für eine Welle ist das Maß ${N} mm mit oberem Abmaß ${sg(es)} mm und unterem Abmaß ${ei===0?'0':sg(ei)} mm angegeben. Wie groß ist die Toleranz?`,a,u:'mm',d:2,tol:0.001,ex:`Höchstmaß = ${de(N+es,2)} mm, Mindestmaß = ${de(N+ei,2)} mm; Toleranz = Höchstmaß − Mindestmaß = ${de(a,2)} mm`}}},
+{id:'hoechst',yr:2,f(){const N=rnd(20,80,1),es=pick([0.021,0.025,0.03,0.035]),a=N+es;return{q:`Eine Bohrung ⌀ ${N} H7 hat das untere Abmaß 0 und das obere Abmaß +${de(es,3)} mm. Wie groß ist das Höchstmaß?`,a,u:'mm',d:3,tol:0.0005,ex:`Höchstmaß = Nennmaß + oberes Abmaß = ${N} mm + ${de(es,3)} mm = ${de(a,3)} mm`}}},
+{id:'steig',yr:1,f(){const L=rnd(40,200,5),h=rnd(4,30,1),a=h/L*100;return{q:`Ein Förderband überwindet auf ${L} m waagerechter Länge einen Höhenunterschied von ${h} m. Wie groß ist die Steigung in %?`,a,u:'%',d:1,tol:0.1,ex:`Steigung = h / l · 100 % = ${h} m / ${L} m · 100 % ≈ ${de(a,1)} %`}}},
+{id:'ausschuss',yr:1,f(){const N=rnd(2000,12000,100),k=rnd(20,400,5),a=k/N*100;return{q:`Von ${de(N,0)} gefertigten Pflastersteinen sind ${k} Ausschuss. Wie hoch ist die Ausschussquote in %?`,a,u:'%',d:2,tol:0.02,ex:`${k} / ${de(N,0)} · 100 % ≈ ${de(a,2)} %`}}},
+{id:'ks',yr:2,f(){const m=rnd(3.3,3.9,0.05),V=2.4*1.15*0.71,a=m/V;return{q:`Ein Kalksandstein im Normalformat (240 × 115 × 71 mm) wiegt trocken ${de(m,2)} kg. Berechne seine Rohdichte in kg/dm³.`,a,u:'kg/dm³',d:2,tol:0.01,ex:`V = 2,40 dm · 1,15 dm · 0,71 dm ≈ 1,960 dm³; ρ = ${de(m,2)} kg / 1,960 dm³ ≈ ${de(a,2)} kg/dm³`}}},
+{id:'kegel',yr:1,f(){const r=rnd(8,20,0.5),h=rnd(4,12,0.5),V=Math.PI*r*r*h/3,a=V*1.6;return{q:`Eine kegelförmige Splitthalde hat einen Radius von ${de(r,1)} m und eine Höhe von ${de(h,1)} m. Die Schüttdichte beträgt 1,6 t/m³. Wie viele Tonnen Splitt liegen auf der Halde?`,a,u:'t',d:0,ex:`V = π · r² · h / 3 = π · (${de(r,1)} m)² · ${de(h,1)} m / 3 ≈ ${de(V,1)} m³; m = V · 1,6 t/m³ ≈ ${de(a,0)} t`}}},
+{id:'kelvin',yr:1,f(){const t=pick([-10,20,105,850,950,1450]),a=t+273;return{q:`Rechne ${t<0?'− '+(-t):t} °C in Kelvin um.`,a,u:'K',d:0,tol:0.5,ex:`T = ϑ + 273 = ${t} + 273 = ${a} K`}}},
+{id:'zerkl',yr:2,f(){const A=pick([600,800,1000,1200]),B=pick([40,50,80,100,150]),a=A/B;return{q:`Ein Brecher erhält Aufgabegut bis ${A} mm und liefert Produkt bis ${B} mm. Wie groß ist der Zerkleinerungsgrad?`,a,u:'',d:1,tol:0.05,ex:`n = Aufgabekorn / Produktkorn = ${A} mm / ${B} mm = ${de(a,1)}`}}},
+{id:'druck',yr:2,f(){const F=rnd(700,1400,5),a=F*1000/22500;return{q:`Ein Betonwürfel mit 150 mm Kantenlänge bricht in der Prüfmaschine bei ${F} kN. Wie groß ist die Druckfestigkeit in N/mm²?`,a,u:'N/mm²',d:1,tol:0.1,ex:`A = 150 mm · 150 mm = 22.500 mm²; f = F / A = ${de(F*1000,0)} N / 22.500 mm² ≈ ${de(a,1)} N/mm²`}}},
+{id:'mittel',yr:1,f(){const v=[rnd(30,55,0.1),rnd(30,55,0.1),rnd(30,55,0.1)],a=(v[0]+v[1]+v[2])/3;return{q:`Drei Probewürfel einer Serie erreichen ${de(v[0],1)} N/mm², ${de(v[1],1)} N/mm² und ${de(v[2],1)} N/mm². Wie hoch ist der Mittelwert?`,a,u:'N/mm²',d:1,tol:0.06,ex:`(${de(v[0],1)} + ${de(v[1],1)} + ${de(v[2],1)}) / 3 ≈ ${de(a,1)} N/mm²`}}},
+{id:'gewicht',yr:1,f(){const m=rnd(50,3000,10),a=m*9.81;return{q:`Welche Gewichtskraft übt eine Last von ${de(m,0)} kg aus? (g = 9,81 m/s²)`,a,u:'N',d:0,ex:`F = m · g = ${de(m,0)} kg · 9,81 m/s² ≈ ${de(a,0)} N`}}},
+{id:'blech',yr:1,f(){const s=rnd(5,30,1),V=10*5*s/100,a=V*7.85;return{q:`Ein Verschleißblech aus Stahl misst 1000 × 500 × ${s} mm. Wie schwer ist es? (ρ = 7,85 kg/dm³)`,a,u:'kg',d:1,ex:`V = 10 dm · 5 dm · ${de(s/100,2)} dm = ${de(V,2)} dm³; m = V · ρ = ${de(V,2)} dm³ · 7,85 kg/dm³ ≈ ${de(a,1)} kg`}}},
+{id:'syn',yr:2,f(){const p=pick([1,2,3,4]),a=3000/p;return{q:`Wie groß ist die synchrone Drehzahl eines Drehstrommotors mit ${p} Polpaar${p>1?'en':''} am 50-Hz-Netz?`,a,u:'1/min',d:0,tol:0.5,ex:`n = f · 60 / p = 50 Hz · 60 s/min / ${p} = ${de(a,0)} 1/min`}}},
+{id:'saecke',yr:1,f(){const m=rnd(510,1980,5),a=Math.ceil(m/25);return{q:`Für eine Mörtelmischung werden ${de(m,0)} kg Zement benötigt. Wie viele 25-kg-Säcke müssen mindestens bereitgestellt werden?`,a,u:'Säcke',d:0,tol:0,ex:`${de(m,0)} kg / 25 kg = ${de(m/25,2)} → aufrunden: ${a} Säcke`}}},
+{id:'gk',yr:2,f(){const GK=rnd(1800,1950,10),p=pick([25,30,35,40]),V=pick([6,8,9]),a=GK*p/100*V;return{q:`Je m³ Beton werden ${de(GK,0)} kg Gesteinskörnung dosiert, davon ${p} % Kies 2/8. Wie viel kg Kies 2/8 braucht man für ${V} m³?`,a,u:'kg',d:0,tol:1,ex:`${de(GK,0)} kg · ${p} % = ${de(GK*p/100,0)} kg/m³; · ${V} m³ = ${de(a,0)} kg`}}}
+];
+// Spiellogik
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ST=[
+ {id:'quarry',n:'Steinbruch & Aufbereitung',m:'Steinbruch',f:'Gesteine, Gewinnung, Brechen, Mahlen, Klassieren, Fördern, Lagern',x:112,y:232},
+ {id:'machine',n:'Maschinen & Instandhaltung',m:'Maschinen',f:'Lager, Getriebe, Kupplungen, Pumpen, Förderer, Wartung und Inspektion',x:272,y:290},
+ {id:'workshop',n:'Werkstatt',f:'Messen, Prüfen, Fertigen, Schweißen, Werkstoffe und Wärmebehandlung',m:'Werkstatt',x:368,y:384},
+ {id:'calc',n:'Waagehaus',m:'Waagehaus',f:'Technische Mathematik: Rechenaufgaben mit immer neuen Zahlen',x:478,y:424},
+ {id:'kiln',n:'Ofenlinie & Produktion',m:'Produktion',f:'Zement, Kalk, Gips, Beton und alle Fachrichtungen',x:722,y:318},
+ {id:'control',n:'Leitstand',m:'Leitstand',f:'Elektrotechnik, Steuern, Regeln, SPS, Pneumatik, Hydraulik, Sensorik',x:950,y:372},
+ {id:'lab',n:'Labor',m:'Labor',f:'Probenahme, Prüfverfahren, Qualitätssicherung',x:1032,y:412},
+ {id:'safety',n:'Sicherheit & Umwelt',m:'Sicherheit',f:'Arbeitsschutz, Gefahrstoffe, Erste Hilfe, Umweltschutz',x:842,y:446},
+ {id:'office',n:'Technisches Büro',m:'Techn. Büro',f:'Zeichnungen, Fließbilder, Schaltpläne, Arbeitsplanung',x:1110,y:300},
+ {id:'hr',n:'Personalbüro',m:'Personalbüro',f:'Wirtschafts- und Sozialkunde: Ausbildung, Arbeitsrecht, Betrieb',x:1132,y:206}
+];
+const RANKS=[[0,'Azubi im 1. Jahr'],[250,'Azubi im 2. Jahr'],[700,'Azubi im 3. Jahr'],[1400,'Prüfungsreif'],[2400,'Anlagenfahrer/in'],[3800,'Schichtführer/in'],[5600,'Meister/in'],[8000,'Werksleiter/in']];
+const PB={zp:'Zwischenprüfung',T:'Technologie',A:'Arbeitsplanung',M:'Technische Mathematik',W:'Wirtschafts- und Sozialkunde'};
+const PBS={T:'Technologie',A:'Arbeitsplanung',M:'Technische Mathematik',W:'WiSo'};
+const FRN={bs:'Baustoffe',tb:'Transportbeton',gf:'Gipsplatten/Faserzement',kp:'Kalksandstein/Porenbeton',vb:'Betonerzeugnisse',as:'Asphalttechnik'};
+
+const ITEMS=[];
+for(const s in Q)Q[s].forEach((r,i)=>ITEMS.push({k:'mc',id:s+'-'+i,st:s,yr:r[0],pb:r[1],q:r[2],a:r[3],ex:r[4],fr:r[5]||''}));
+ORD.forEach((r,i)=>ITEMS.push({k:'ord',id:'o'+i,st:r[0],yr:r[1],pb:r[2],q:r[3],a:r[4],ex:r[5],fr:r[6]||''}));
+G.forEach(g=>ITEMS.push({k:'num',id:'g-'+g.id,st:'calc',yr:g.yr,pb:'M',fr:'',g}));
+
+const KEY='werkakademie-v1';
+const def=()=>({xp:0,ans:0,cor:0,ok:{},wrong:{},best:{},yr:3,fr:'all',blitz:0});
+let P=def(),R=null,last=null,timer=0,auto=0;
+function load(){try{const s=localStorage.getItem(KEY);if(s)return Object.assign(def(),JSON.parse(s))}catch(e){}return def()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+const rankOf=xp=>{let i=0;RANKS.forEach((r,j)=>{if(xp>=r[0])i=j});return i};
+const fits=it=>it.yr<=P.yr&&(P.fr==='all'||!it.fr||it.fr===P.fr);
+const starSvg=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${c}" stroke-width="1.6" stroke-linejoin="round" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>`;
+const stars=n=>[0,1,2].map(i=>starSvg(i<n?'on':'off')).join('');
+const helmet=c=>`<svg viewBox="0 0 28 22" aria-hidden="true"><path class="${c}" stroke-width="1.8" d="M3 17h22v2.5H3zM5 17c0-6 3.6-10.5 9-10.5S23 11 23 17zM11 6.8V4.5h6v2.3"/></svg>`;
+
+function home(){
+ const ri=rankOf(P.xp),nx=RANKS[ri+1],lo=RANKS[ri][0];
+ $('#rank').textContent=RANKS[ri][1];
+ $('#xp').textContent=de(P.xp,0)+' XP';
+ $('#xpbar').style.width=(nx?(P.xp-lo)/(nx[0]-lo)*100:100)+'%';
+ $('#xpnext').textContent=nx?`noch ${de(nx[0]-P.xp,0)} XP bis ${nx[1]}`:'Höchster Rang erreicht';
+ $('#sAns').textContent=de(P.ans,0);
+ $('#sQuote').textContent=P.ans?Math.round(P.cor/P.ans*100)+' %':'–';
+ const nw=Object.keys(P.wrong).length;
+ $('#sErr').textContent=nw;$('#errN').textContent=nw;$('#btnErr').disabled=!nw;
+ $('#blitzBest').textContent=P.blitz?`Rekord: ${P.blitz} richtige`:'Noch kein Rekord';
+ $('#selYr').value=String(P.yr);$('#selFr').value=P.fr;
+ $('#grid').innerHTML=ST.map((s,i)=>{
+  const pool=ITEMS.filter(it=>it.st===s.id&&fits(it)),m=pool.filter(it=>P.ok[it.id]).length,pc=pool.length?Math.round(m/pool.length*100):0,b=P.best[s.id]||0;
+  return `<article class="st"><div class="sth"><span class="num">${i+1}</span><div><h3>${esc(s.n)}</h3><p>${esc(s.f)}</p></div></div><div class="bar" role="img" aria-label="${pc} Prozent gemeistert"><i style="width:${pc}%"></i></div><div class="stf"><span>${m} von ${pool.length} gemeistert</span><span class="stars" aria-label="Bestes Ergebnis: ${b} von 3 Sternen">${stars(b)}</span></div><button class="prim go" data-st="${s.id}">Schicht starten</button></article>`}).join('');
+ document.querySelectorAll('#pbRow .chip').forEach(c=>{const n=poolPb(c.dataset.pb).length;c.querySelector('span').textContent=n+' Aufgaben';c.disabled=!n});
+}
+const poolPb=pb=>ITEMS.filter(it=>fits(it)&&(pb==='zp'?it.yr<=2&&it.pb!=='W':it.pb===pb));
+
+function buildPins(){
+ const g=$('#pins');
+ g.innerHTML=ST.map((s,i)=>`<g class="pin" data-st="${s.id}" role="button" tabindex="0" aria-label="Station ${i+1}: ${esc(s.n)} – Schicht starten"><line x1="${s.x}" y1="${s.y-16}" x2="${s.x}" y2="${s.y-22}" stroke="#1b1c1e" stroke-width="2"/><rect x="${s.x-60}" y="${s.y-48}" width="120" height="26" rx="6"/><text class="pl" x="${s.x}" y="${s.y-35}">${esc(s.m)}</text><circle cx="${s.x}" cy="${s.y}" r="16"/><text class="pn" x="${s.x}" y="${s.y+1}">${i+1}</text></g>`).join('');
+ const fit=()=>g.querySelectorAll('.pin').forEach(p=>{try{const t=p.querySelector('.pl'),w=t.getComputedTextLength()+22,r=p.querySelector('rect'),x=+t.getAttribute('x');r.setAttribute('width',w);r.setAttribute('x',x-w/2)}catch(e){}});
+ fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+}
+
+function inst(it){
+ if(it.k==='mc'){const o=shuffle(it.a.map((t,i)=>({t,c:i===0})));return{k:'mc',id:it.id,st:it.st,pb:it.pb,fr:it.fr,q:it.q,opts:o.map(x=>x.t),c:o.findIndex(x=>x.c),ex:it.ex}}
+ if(it.k==='ord'){let s=shuffle(it.a.map((t,i)=>i));if(s.every((v,i)=>v===i))s.reverse();return{k:'ord',id:it.id,st:it.st,pb:it.pb,fr:it.fr,q:it.q,steps:it.a,shuf:s,pick:[],ex:it.ex}}
+ const r=it.g.f();return{k:'num',id:it.id,st:'calc',pb:'M',fr:'',q:r.q,a:r.a,tol:r.tol!=null?r.tol:Math.max(Math.abs(r.a)*0.01,0.5*10**-(r.d||0)),u:r.u||'',d:r.d||0,ex:r.ex};
+}
+function choose(pool,n){const a=shuffle(pool.filter(i=>!P.ok[i.id])),b=shuffle(pool.filter(i=>P.ok[i.id]));return a.concat(b).slice(0,n)}
+
+function start(mode,arg){
+ let pool,n=10;
+ if(mode==='st')pool=ITEMS.filter(it=>it.st===arg&&fits(it));
+ else if(mode==='pb')pool=poolPb(arg);
+ else if(mode==='err')pool=ITEMS.filter(it=>P.wrong[it.id]);
+ else{pool=ITEMS.filter(it=>it.k==='mc'&&fits(it));n=80}
+ if(!pool.length)return;
+ last={mode,arg};
+ const sel=mode==='blitz'?shuffle(pool).slice(0,n):choose(pool,n);
+ R={mode,arg,items:sel.map(inst),i:0,lives:3,streak:0,xp:0,cor:0,res:null,r0:rankOf(P.xp),end:mode==='blitz'?Date.now()+90000:0};
+ openPlay();
+}
+function title(){
+ if(!R)return'';
+ if(R.mode==='st')return ST.find(s=>s.id===R.arg).n;
+ if(R.mode==='pb')return'Training: '+PB[R.arg];
+ if(R.mode==='err')return'Fehlerheft';
+ return'Blitzschicht';
+}
+function openPlay(){
+ $('#play').classList.add('on');document.body.style.overflow='hidden';
+ $('#pRun').hidden=false;$('#pEnd').hidden=true;$('#pTitle').textContent=title();
+ clearInterval(timer);if(R.mode==='blitz')timer=setInterval(tick,250);
+ render();
+}
+function closePlay(){clearInterval(timer);clearTimeout(auto);R=null;$('#play').classList.remove('on');document.body.style.overflow='';home()}
+
+function hud(){
+ const it=R.items[R.i];
+ if(R.mode==='blitz'){const s=Math.max(0,Math.ceil((R.end-Date.now())/1000));$('#pCount').textContent=`${s} s übrig · ${R.cor} richtig`;$('#pLives').innerHTML='';$('#pProg').style.width=(s/90*100)+'%'}
+ else{$('#pCount').textContent=`Aufgabe ${R.i+1} von ${R.items.length}`;$('#pLives').innerHTML=[0,1,2].map(i=>helmet(i<R.lives?'on':'off')).join('');$('#pLives').setAttribute('aria-label',`${R.lives} von 3 Schutzhelmen`);$('#pProg').style.width=(R.i/R.items.length*100)+'%'}
+ $('#pStreak').textContent=R.streak>1?`Serie ×${R.streak}`:'';
+ $('#pXp').textContent=`+${R.xp} XP`;
+ const st=ST.find(s=>s.id===it.st);
+ $('#pTag').textContent=[st?st.n:'',PBS[it.pb],it.fr?FRN[it.fr]:''].filter(Boolean).join(' · ');
+}
+function tick(){if(!R||R.mode!=='blitz')return;hud();if(Date.now()>=R.end&&!R.res)finish()}
+
+function render(){
+ const it=R.items[R.i];
+ hud();
+ $('#pQ').textContent=it.q;
+ const box=$('#pA');
+ if(it.k==='mc')box.innerHTML=it.opts.map((o,j)=>`<button class="opt" data-j="${j}"><b>${'ABCD'[j]}</b><span>${esc(o)}</span></button>`).join('');
+ else if(it.k==='num')box.innerHTML=`<div class="numrow"><input id="numIn" type="text" inputmode="decimal" autocomplete="off" aria-label="Dein Ergebnis${it.u?' in '+esc(it.u):''}" placeholder="Ergebnis"><span class="unit">${esc(it.u)}</span><button class="prim" id="numGo">Prüfen</button></div><p class="hint">Runde sinnvoll – kleine Rundungsabweichungen werden akzeptiert. Komma oder Punkt ist egal.</p>`;
+ else box.innerHTML=ordHTML(it);
+ fb();
+ if(!R.res){const f=box.querySelector('input,button.opt,.opool .oit');if(f&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true})}
+}
+function ordHTML(it){
+ const left=it.shuf.filter(k=>!it.pick.includes(k)),done=!!R.res;
+ return `<p class="hint">${done?'Deine Reihenfolge:':'Tippe die Schritte in der richtigen Reihenfolge an. Ein Tipp auf einen eingeordneten Schritt nimmt ihn zurück.'}</p>
+ <ol class="olist">${it.pick.map((k,i)=>`<li class="${done?(k===i?'ok':'bad'):''}"><button class="oit" data-k="${k}" data-in="1" ${done?'disabled':''}>${esc(it.steps[k])}</button></li>`).join('')}</ol>
+ ${done?'':`<div class="opool">${left.map(k=>`<button class="oit" data-k="${k}">${esc(it.steps[k])}</button>`).join('')}</div><button class="prim" id="ordGo" ${left.length?'disabled':''}>Reihenfolge prüfen</button>`}`;
+}
+function fb(){
+ const it=R.items[R.i],f=$('#pFb'),nx=$('#pNext');
+ if(!R.res){f.hidden=true;nx.hidden=true;return}
+ const ok=R.res.ok;
+ if(it.k==='mc')document.querySelectorAll('#pA .opt').forEach(b=>{const j=+b.dataset.j;b.disabled=true;if(j===it.c)b.classList.add('ok');else if(j===R.res.g)b.classList.add('bad')});
+ if(it.k==='num'){const inp=$('#numIn');if(inp){inp.value=R.res.g;inp.disabled=true}const g=$('#numGo');if(g)g.disabled=true}
+ let h=ok?`<p><strong>Richtig!</strong> +${R.res.x} XP</p>`:`<p><strong>${R.res.t?'Zeit abgelaufen.':'Nicht ganz.'}</strong></p>`;
+ if(it.k==='mc'&&!ok)h+=`<p>Richtig ist: <b>${esc(it.opts[it.c])}</b></p>`;
+ if(it.k==='num')h+=`<p>Ergebnis: <b>${esc(de(it.a,it.d))}${it.u?' '+esc(it.u):''}</b>${ok?'':R.res.g?` – deine Eingabe: ${esc(R.res.g)}`:''}</p>`;
+ if(it.k==='ord'&&!ok)h+=`<p>Richtige Reihenfolge:</p><ol>${it.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+ if(R.mode!=='blitz'||!ok)h+=`<p>${esc(it.ex)}</p>`;
+ f.innerHTML=h;f.className='fb'+(ok?'':' no');f.hidden=false;
+ if(R.mode==='blitz'){nx.hidden=true;return}
+ const over=R.lives<=0||R.i>=R.items.length-1;
+ nx.textContent=over?(R.lives<=0?'Schicht beendet – Auswertung':'Zur Auswertung'):'Weiter';nx.hidden=false;
+ if(matchMedia('(pointer:fine)').matches)nx.focus({preventScroll:true});
+ f.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function answer(ok,g,t){
+ const it=R.items[R.i];let x=0;
+ P.ans++;
+ if(ok){R.cor++;R.streak++;x=R.mode==='blitz'?5:(it.k==='mc'?10:15)+Math.min(R.streak-1,5)*2;R.xp+=x;P.xp+=x;P.cor++;P.ok[it.id]=1;delete P.wrong[it.id]}
+ else{R.streak=0;P.wrong[it.id]=1;if(R.mode!=='blitz')R.lives--}
+ R.res={ok,g,x,t:!!t};save();
+ if(it.k==='ord')$('#pA').innerHTML=ordHTML(it);
+ fb();hud();
+ if(R.mode==='blitz'){clearTimeout(auto);auto=setTimeout(next,ok?650:1600)}
+}
+function parseNum(s){
+ s=String(s).trim().replace(/\s/g,'').replace(/[^\d,.\-−]/g,'').replace('−','-');
+ if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');
+ s=s.replace(',','.');
+ return s===''?NaN:Number(s);
+}
+function next(){
+ if(!R)return;
+ if(R.mode==='blitz'){if(Date.now()>=R.end||R.i>=R.items.length-1)return finish();R.i++;R.res=null;return render()}
+ if(R.lives<=0||R.i>=R.items.length-1)return finish();
+ R.i++;R.res=null;render();
+ $('#play').scrollTo({top:0});
+}
+function finish(){
+ clearInterval(timer);clearTimeout(auto);
+ const blitz=R.mode==='blitz',n=R.items.length,pct=blitz?0:R.cor/n,s=pct>=0.9?3:pct>=0.7?2:pct>=0.5?1:0;
+ let rec=false;
+ if(R.mode==='st'&&s>(P.best[R.arg]||0))P.best[R.arg]=s;
+ if(blitz&&R.cor>P.blitz){P.blitz=R.cor;rec=true}
+ save();
+ const r1=rankOf(P.xp),up=r1>R.r0;
+ const head=blitz?(rec?'Neuer Rekord!':'Schichtende'):R.lives<=0?'Schicht abgebrochen':s===3?'Starke Schicht!':s===2?'Gute Schicht':s===1?'Geschafft – mit Luft nach oben':'Das war noch nichts';
+ const sub=blitz?'':R.lives<=0?'Alle drei Schutzhelme sind weg – ab zur Unterweisung: Die Fehler warten im Fehlerheft.':'';
+ const nw=Object.keys(P.wrong).length;
+ $('#pRun').hidden=true;const e=$('#pEnd');e.hidden=false;
+ e.innerHTML=`<h2>${head}</h2>${sub?`<p>${sub}</p>`:''}${blitz?'':`<div class="big" aria-label="${s} von 3 Sternen">${stars(s)}</div>`}
+ <dl><div><dt>Richtig</dt><dd>${R.cor}${blitz?'':' / '+n}</dd></div><div><dt>Erfahrung</dt><dd>+${R.xp} XP</dd></div>${blitz?`<div><dt>Rekord</dt><dd>${P.blitz}</dd></div>`:''}</dl>
+ ${up?`<p class="up">Beförderung! Du bist jetzt ${RANKS[r1][1]}.</p>`:''}
+ <div class="row"><button class="prim" id="eAgain">Nochmal</button>${nw?`<button class="sec" id="eErr">Fehlerheft (${nw})</button>`:''}<button class="sec" id="eHome">Zur Werkskarte</button></div>`;
+ R=null;
+ $('#play').scrollTo({top:0});
+ const a=$('#eAgain');if(a&&matchMedia('(pointer:fine)').matches)a.focus();
+}
+
+// Ereignisse
+$('#pA').addEventListener('click',e=>{
+ if(!R||R.res)return;const it=R.items[R.i];
+ const o=e.target.closest('.opt');if(o&&it.k==='mc')return answer(+o.dataset.j===it.c,+o.dataset.j);
+ if(e.target.closest('#numGo'))return checkNum();
+ const b=e.target.closest('.oit');
+ if(b&&it.k==='ord'){const k=+b.dataset.k;if(b.dataset.in)it.pick=it.pick.filter(x=>x!==k);else it.pick.push(k);$('#pA').innerHTML=ordHTML(it);const f=$('#pA .opool .oit')||$('#ordGo');if(f&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true});return}
+ if(e.target.closest('#ordGo')&&it.pick.length===it.steps.length)answer(it.pick.every((k,i)=>k===i),null);
+});
+function checkNum(){const it=R.items[R.i],v=$('#numIn').value,x=parseNum(v);if(isNaN(x)){$('#numIn').focus();return}answer(Math.abs(x-it.a)<=it.tol+1e-9,v.trim())}
+$('#pA').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='numIn'&&R&&!R.res){e.preventDefault();checkNum()}});
+$('#pNext').addEventListener('click',next);
+$('#pQuit').addEventListener('click',()=>{if(R&&R.i>0||R&&R.res)finish();else closePlay()});
+$('#pEnd').addEventListener('click',e=>{
+ if(e.target.closest('#eAgain'))start(last.mode,last.arg);
+ else if(e.target.closest('#eErr'))start('err');
+ else if(e.target.closest('#eHome'))closePlay();
+});
+document.addEventListener('keydown',e=>{
+ if(!$('#play').classList.contains('on'))return;
+ if(e.key==='Escape'){$('#pQuit').click();return}
+ if(!R||e.target.tagName==='INPUT')return;
+ const it=R.items[R.i];
+ if(!R.res&&it.k==='mc'){const j='1234abcd'.indexOf(e.key.toLowerCase());if(j>=0&&j%4<it.opts.length){e.preventDefault();answer(j%4===it.c,j%4)}}
+ else if(R.res&&e.key==='Enter'&&!$('#pNext').hidden&&document.activeElement!==$('#pNext')){e.preventDefault();next()}
+});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.go');if(b)start('st',b.dataset.st)});
+$('#pins').addEventListener('click',e=>{const p=e.target.closest('.pin');if(p)start('st',p.dataset.st)});
+$('#pins').addEventListener('keydown',e=>{const p=e.target.closest('.pin');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();start('st',p.dataset.st)}});
+$('#pbRow').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)start('pb',c.dataset.pb)});
+$('#btnBlitz').addEventListener('click',()=>start('blitz'));
+$('#btnErr').addEventListener('click',()=>start('err'));
+$('#selYr').addEventListener('change',e=>{P.yr=+e.target.value;save();home()});
+$('#selFr').addEventListener('change',e=>{P.fr=e.target.value;save();home()});
+
+// Start und Wiederherstellung nach einem Neuladen
+const H=window.claude&&window.claude.hot;
+if(H&&H.snapshot)H.snapshot(()=>({p:P,r:R,l:last}));
+function boot(d){
+ d=d||{};
+ P=d.p?Object.assign(def(),d.p):load();
+ buildPins();home();
+ if(d.r&&d.r.items&&d.r.items.length){R=d.r;last=d.l||{mode:R.mode,arg:R.arg};if(R.mode==='blitz'&&Date.now()>=R.end){R.res=null;openPlay();finish()}else openPlay()}
+}
+if(H&&H.ready)H.ready(boot);else boot(H&&H.data);
+}</script>
+</body>
+</html>
